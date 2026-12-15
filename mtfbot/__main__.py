@@ -109,6 +109,10 @@ def cmd_sensitivity(args, cfg, panel, mask):
     print(t)
 
 
+SCAN_WARNING = ("DO NOT TRADE FROM THIS LIST: these rules lost 9.5% a year in the 2006-2026 backtest "
+                "(Rs 10 lakh became Rs 1.23 lakh). See CLAUDE.md.")
+
+
 def cmd_scan(args, cfg, panel, mask):
     mcaps = None
     if not args.no_mcap and args.source == "yfinance":
@@ -119,8 +123,10 @@ def cmd_scan(args, cfg, panel, mask):
                        open_positions=args.open_positions, equity=args.capital)
     os.makedirs(args.out, exist_ok=True)
     tag = out["date"].strftime("%Y%m%d")
-    out["signals"].to_csv(os.path.join(args.out, f"scan_{tag}.csv"), index=False)
-    out["watchlist"].to_csv(os.path.join(args.out, f"watchlist_{tag}.csv"), index=False)
+    # the warning is saved in the files too, so it stays with them when they are shared
+    out["signals"].assign(warning=SCAN_WARNING).to_csv(os.path.join(args.out, f"scan_{tag}.csv"), index=False)
+    out["watchlist"].assign(warning=SCAN_WARNING).to_csv(os.path.join(args.out, f"watchlist_{tag}.csv"), index=False)
+    print(f"\n*** {SCAN_WARNING} ***\n")
     print(f"Scan for close of {out['date'].date()}: market breadth {100 * out['breadth']:.0f}% "
           f"of liquid MTF stocks above 200-DMA -> new entries {'ALLOWED' if out['regime_ok'] else 'OFF'}")
     if len(out["signals"]):
