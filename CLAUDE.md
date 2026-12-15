@@ -32,7 +32,9 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
 `paper` also trades the scan's picks on paper with the unchanged backtest rules, costs and interest.
 It shows how those rules behave on new days. The backtest already says they lose, so a good run of
 weeks or months is not a reason to use real money. Do not restart it or change its rules or
-`output/paper_mtf_settings.json` because of the results. It uses the full scan, not a broker MTF list.
+`output/paper_mtf_settings.json` because of the results. It is limited to
+Zerodha's MTF-approved list as downloaded on 15 December 2026 (`mtf_list.csv`, 1,436 securities). It
+was restarted once that evening to add the list, before any new prices existed.
 
 ## Rules
 

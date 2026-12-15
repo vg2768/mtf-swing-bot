@@ -30,7 +30,7 @@ def compute(panel, cfg, mtf_mask=None):
     liquid = ((traded_value >= cfg.min_traded_value) & (panel.get("raw_close", c) >= cfg.min_price)
               & (bars >= cfg.min_history))
     if mtf_mask is not None:
-        liquid &= mtf_mask.reindex(columns=c.columns, fill_value=False)
+        liquid &= mtf_mask.reindex(c.columns, fill_value=False).to_numpy(dtype=bool)
     ind["liquid"] = liquid
     ind["traded_value"] = traded_value
 
