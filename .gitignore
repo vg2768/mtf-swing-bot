@@ -3,3 +3,5 @@ __pycache__/
 # downloaded market data (about 450 MB); recreate with: python -m mtfbot fetch --source bhavcopy
 data/*
 !data/.keep
+# log of the latest evening update
+output/update.log

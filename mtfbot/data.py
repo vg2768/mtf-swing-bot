@@ -190,7 +190,8 @@ def download_bhavcopy(cache_dir, start="2005-01-01", end=None, pause=0.35):
                     _parse_bhav(z.read(z.namelist()[0]), d).to_csv(path, index=False)
                     n += 1
                 elif r.status_code == 404:
-                    open(miss, "w").close()          # market holiday
+                    if (date.today() - d).days > 3:  # recent days may just not be published yet
+                        open(miss, "w").close()      # market holiday
                 else:
                     print(f"  bhavcopy {d}: HTTP {r.status_code}, will retry next run")
             except Exception as e:
