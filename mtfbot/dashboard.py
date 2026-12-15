@@ -1,0 +1,58 @@
+"""Read-only local web page for the paper tests. Only this computer can open it."""
+import csv
+import json
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+PORT = 8765
+
+
+def _rows(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _state(out_dir):
+    path = os.path.join(out_dir, "paper_mtf.json")
+    mtf = None
+    if os.path.exists(path):
+        with open(path) as f:
+            mtf = json.load(f)
+    picks = _rows(os.path.join(out_dir, "paper_momentum_picks.csv"))
+    last = max((p["signal_date"] for p in picks), default=None)
+    equity = _rows(os.path.join(out_dir, "paper_momentum_equity.csv"))
+    return {"mtf": mtf, "momentum": {
+        "date": last, "latest": equity[-1] if equity else None,
+        "picks": [p["symbol"] for p in picks
+                  if p["signal_date"] == last and p["group"] == "momentum30"]}}
+
+
+def serve(out_dir):
+    page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/":
+                with open(page, "rb") as f:
+                    body, kind = f.read(), "text/html; charset=utf-8"
+            elif self.path == "/data.json":
+                body, kind = json.dumps(_state(out_dir)).encode(), "application/json"
+            else:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    print(f"Dashboard: http://localhost:{PORT}  (keep this window open; Ctrl+C stops it)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass

@@ -41,6 +41,8 @@ class Result:
     trades: pd.DataFrame
     daily: pd.DataFrame
     totals: dict = field(default_factory=dict)
+    open: list = field(default_factory=list)       # positions still held on the last day
+    pending: list = field(default_factory=list)    # (symbol, close, atr) to buy at the next open
 
 
 def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False):
@@ -214,4 +216,5 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
         daily.iloc[-1, daily.columns.get_loc("equity")] = cash
     tr = pd.DataFrame(trades)
     return Result(daily["equity"], tr, daily,
-                  {"interest": tot_interest, "costs": tot_costs})
+                  {"interest": tot_interest, "costs": tot_costs},
+                  list(positions.values()), pending)

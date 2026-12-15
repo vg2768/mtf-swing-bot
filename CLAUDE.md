@@ -27,6 +27,13 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
   within 10 days of month-end, the picks file never altered, and every `CHECK:` line explained.
   Passing means the process works. It is not evidence for using real money.
 
+## MTF breakout paper test (started 15 December 2026)
+
+`paper` also trades the scan's picks on paper with the unchanged backtest rules, costs and interest.
+It shows how those rules behave on new days. The backtest already says they lose, so a good run of
+weeks or months is not a reason to use real money. Do not restart it or change its rules or
+`output/paper_mtf_settings.json` because of the results. It uses the full scan, not a broker MTF list.
+
 ## Rules
 
 - Never edit, delete or regenerate `output/paper_momentum_picks.csv`. It is the forward-test record.
@@ -53,6 +60,7 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
 ## Commands
 
     python -m mtfbot fetch --source bhavcopy      # refresh data
-    python -m mtfbot paper                        # record and value paper picks
+    python -m mtfbot paper                        # update both paper tests
+    python -m mtfbot dashboard                    # view them at http://localhost:8765
     python -m mtfbot backtest --source bhavcopy
     python tests/check_engine.py                  # offline self-test

@@ -6,7 +6,8 @@
   python -m mtfbot backtest  --source bhavcopy            # survivorship-free universe
   python -m mtfbot scan      --source yfinance --mtf-list mtf_list.csv --capital 1000000
   python -m mtfbot sensitivity --source bhavcopy
-  python -m mtfbot paper                                  # momentum paper tracking (bhavcopy data)
+  python -m mtfbot paper                                  # update both paper tests (bhavcopy data)
+  python -m mtfbot dashboard                              # show them at http://localhost:8765
   python -m mtfbot backtest  --source synthetic           # offline test of the machinery
 """
 import argparse
@@ -16,7 +17,7 @@ import sys
 
 import pandas as pd
 
-from . import backtest, data, momentum, report, scan as scanmod, strategy, synthetic
+from . import backtest, dashboard, data, momentum, papermtf, report, scan as scanmod, strategy, synthetic
 from .config import Config
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +141,12 @@ def cmd_scan(args, cfg, panel, mask):
 
 
 def cmd_paper(args, cfg, panel, mask):
+    r = papermtf.update(panel, Config(**cfg.to_dict()), args.out, args.mtf_list)
+    print(f"MTF breakout paper test, {r['start']} to {r['as_of']}: Rs {r['equity']:,.0f} "
+          f"from Rs {r['capital']:,.0f}; {len(r['open'])} open, {len(r['closed'])} closed")
+    for p in r["pending"]:
+        print(f"  paper buy at next open: {p['symbol']} (close {p['close']})")
+    print("\nMomentum 30 paper test:")
     path = os.path.join(args.out, "paper_momentum_picks.csv")
     log, added, eq = momentum.track(panel, os.path.join(args.data_dir, "bhav"), path, cfg)
     if eq is None:
@@ -161,7 +168,7 @@ def cmd_paper(args, cfg, panel, mask):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="mtfbot")
-    ap.add_argument("command", choices=["fetch", "backtest", "scan", "sensitivity", "paper"])
+    ap.add_argument("command", choices=["fetch", "backtest", "scan", "sensitivity", "paper", "dashboard"])
     ap.add_argument("--source", default="yfinance",
                     choices=["yfinance", "bhavcopy", "csv", "synthetic"])
     ap.add_argument("--mtf-list", help="broker MTF list CSV/TXT (symbols)")
@@ -176,6 +183,8 @@ def main(argv=None):
     ap.add_argument("--open-positions", type=int, default=0)
     ap.add_argument("--no-mcap", action="store_true", help="skip the live market-cap check")
     args = ap.parse_args(argv)
+    if args.command == "dashboard":
+        return dashboard.serve(args.out)
     if args.command == "paper":
         args.source = "bhavcopy"
     cfg = Config.load(args.config)

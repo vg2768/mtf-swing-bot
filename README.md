@@ -103,6 +103,18 @@ python -m mtfbot paper
 
 Picks are saved once in `output/paper_momentum_picks.csv` and never recomputed, so keep that file.
 
+MTF breakout paper test (no real orders). `paper` also trades the daily scan's picks on paper, from
+the day it was first run. Update it on trading evenings, and view both tests in a browser:
+
+```
+python -m mtfbot fetch --source bhavcopy
+python -m mtfbot paper
+python -m mtfbot dashboard
+```
+
+The dashboard is at http://localhost:8765 while its window stays open. The start date and stock list
+are fixed in `output/paper_mtf_settings.json` by the first run; `--mtf-list` only counts on that run.
+
 Offline self-test with made-up prices (checks the machinery, says nothing about returns):
 
 ```
