@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# downloaded market data (about 450 MB); recreate with: python -m mtfbot fetch --source bhavcopy
+data/*
+!data/.keep
