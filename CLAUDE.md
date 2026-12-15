@@ -8,9 +8,24 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
   (-9.5% a year, 90.6% drawdown). With zero costs and interest they made only about 1.1% a year.
   Tested one by one on 2006-2016, only "all rules + market filter" passed (t = 2.1), and it failed
   its single check on 2017 onwards (+0.40% per trade, t = 1.1). Do not use `scan` to choose trades.
+  Those per-trade figures are before costs and measured against the average liquid stock over a
+  fixed 20-day hold, so they cannot be compared directly with the backtest's -0.08R. A round trip
+  costs about 0.45% on a Rs 3 lakh position, 0.5% on Rs 1 lakh and 0.7% on Rs 30,000, plus MTF
+  interest. With 11 rule sets tried, one pass at t = 2.1 could easily have been chance.
 - **Momentum 30 (`paper`, `mtfbot/momentum.py`): promising but unproven.** 13.1% a year after costs
   against 11.2% for all 200 stocks, but t = 0.5 where 2 was required, it lagged in 2006-2016, and
   it fell 78% around 2008. Results depend heavily on the rebalance months. Paper only, no borrowing.
+
+## What the momentum forward test can and cannot show
+
+- It cannot realistically prove an edge. At the full-period rate (t = 0.5 after about 20 years),
+  t = 2 would need about 16 times as much data. Even at the better 2017+ rate it needs over 10 years.
+- It does not test real fills or costs: `paper` uses the same assumed fills and charges as the
+  backtest. Checking those needs actual quotes or contract notes.
+- It does show whether the process works on new data, with picks fixed before the outcome is known.
+- Pass mark (agreed December 2026), January 2027 to January 2028 (3 rebalances): all 30 picks recorded each time
+  within 10 days of month-end, the picks file never altered, and every `CHECK:` line explained.
+  Passing means the process works. It is not evidence for using real money.
 
 ## Rules
 
@@ -27,6 +42,12 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
   `mtfbot/data.py` from NSE's corporate-actions records; gaps in those are listed in `_MISSING`.
 - A `CHECK:` line from `paper` means a move of more than about 40% down or 60% up in one day. Find
   out whether it was real before adding anything to `_MISSING`; many such moves are genuine.
+- The breakout backtest's universe is not the historical MTF list. It is every NSE EQ-series
+  security, including later-delisted ones, with a 20-day median traded value of at least Rs 5 crore,
+  a price of at least Rs 50 and 250 days of history. A few ETFs get in (2 of 1,035 trades).
+- That Rs 5 crore floor is not adjusted for inflation or market growth: about 120 securities
+  qualified in 2006 and 870 in 2026. This probably helps explain why trades rose from 36 a year
+  (2006-2016) to 64 (2017 onwards).
 - The minimum-price rule uses `raw_close` (the price actually quoted), not the adjusted price.
 
 ## Commands
