@@ -50,7 +50,13 @@ def serve(out_dir):
         def log_message(self, *args):
             pass
 
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    ThreadingHTTPServer.allow_reuse_address = False     # Windows would let two copies share the port
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} is in use; the dashboard is probably already running: "
+              f"http://localhost:{PORT}")
+        return
     print(f"Dashboard: http://localhost:{PORT}  (keep this window open; Ctrl+C stops it)", flush=True)
     try:
         server.serve_forever()
