@@ -146,6 +146,11 @@ def cmd_paper(args, cfg, panel, mask):
           f"from Rs {r['capital']:,.0f}; {len(r['open'])} open, {len(r['closed'])} closed")
     for p in r["pending"]:
         print(f"  paper buy at next open: {p['symbol']} (close {p['close']})")
+    try:
+        data.download_announcements([p["symbol"] for p in r["open"]],
+                                    os.path.join(args.out, "announcements.json"))
+    except Exception as e:                      # only information, so never fail the update
+        print(f"  announcements not updated: {e}")
     print("\nMomentum 30 paper test:")
     path = os.path.join(args.out, "paper_momentum_picks.csv")
     log, added, eq = momentum.track(panel, os.path.join(args.data_dir, "bhav"), path, cfg)

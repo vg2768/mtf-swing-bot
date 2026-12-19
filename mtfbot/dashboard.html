@@ -14,6 +14,7 @@ svg{width:100%;height:260px;display:block}svg text{fill:var(--ink2);font-size:12
 #tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;display:none;white-space:pre}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--ink2);font-size:13px;font-weight:500}th:first-child,td:first-child{text-align:left}
+.news th,.news td{text-align:left}.news td:nth-child(3){white-space:normal;min-width:280px}a{color:var(--s1)}
 .empty{color:var(--ink2);margin:0}code{font-size:13px}
 </style></head><body><main>
 <h1>Paper tests</h1><p class="sub" id="asof">Loading…</p>
@@ -27,7 +28,7 @@ const px=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDig
 function tiles(box,list){const d=$('div',null,'tiles');for(const[a,b]of list){const t=$('div',null,'tile');t.append($('span',a),$('b',b));d.append(t)}box.append(d)}
 function table(box,title,heads,rows,empty){box.append($('h3',title));if(!rows.length){box.append($('p',empty,'empty'));return}
  const w=$('div',null,'wrap'),t=$('table'),h=$('thead'),hr=$('tr'),b=$('tbody');heads.forEach(x=>hr.append($('th',x)));h.append(hr)
- rows.forEach(r=>{const tr=$('tr');r.forEach(x=>tr.append($('td',x)));b.append(tr)});t.append(h,b);w.append(t);box.append(w)}
+ rows.forEach(r=>{const tr=$('tr');r.forEach(x=>{const c=$('td');c.append(x);tr.append(c)});b.append(tr)});t.append(h,b);w.append(t);box.append(w)}
 function chart(box,m){const c=$('div',null,'card');box.append(c)
  if(m.dates.length<2){c.append($('p','The chart starts after the next trading day is added.','empty'));return}
  const S=[['MTF breakout',m.mtf,'--s1'],['Nifty 50 ETF',m.nifty,'--s2']],lg=$('div',null,'legend')
@@ -53,6 +54,8 @@ function draw(d){const m=d.mtf,a=document.getElementById('mtf'),b=document.getEl
   chart(a,m)
   table(a,'Paper buys at the next open',['Stock','Signal close','Approx. stop'],m.pending.map(p=>[p.symbol,px(p.close),px(p.stop)]),'None.')
   table(a,'Open trades',['Stock','Bought','Entry','Qty','Last close','Stop','Target','Profit before exit costs'],m.open.map(p=>[p.symbol,p.entry_date,px(p.entry),p.qty,px(p.last),px(p.stop),px(p.target),rs(p.pnl)]),'None yet.')
+  const nw=d.news,ln=x=>{if(!x.url)return'';const e=$('a','Open');e.href=x.url;e.target='_blank';e.rel='noreferrer';return e}
+  table(a,'Company announcements for open trades'+(nw?` (last ${nw.days} days, checked ${nw.checked})`:''),['Stock','Time','Announcement','File'],nw?nw.items.map(x=>[x.symbol,x.time,x.subject+': '+x.text,ln(x)]):[],nw?'None.':'Not checked yet.');a.lastChild.classList.add('news')
   table(a,'Closed trades',['Stock','Bought','Sold','Entry','Exit','Qty','Reason','Profit'],[...m.closed].reverse().map(t=>[t.symbol,t.entry_date,t.exit_date,px(t.entry),px(t.exit),t.qty,t.reason,rs(t.pnl)]),'None yet.')}
  const q=d.momentum;if(!q.date){b.append($('p','The first picks will be recorded in early January 2027.','empty'));return}
  const z=q.latest;tiles(b,[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]])

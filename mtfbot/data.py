@@ -249,6 +249,28 @@ def download_corporate_actions(cache_dir, start, sess):
         json.dump(cache, f)
 
 
+def download_announcements(symbols, path, days=14):
+    """Save recent NSE company announcements for the dashboard. Information only; no rule reads them."""
+    import requests
+    items, now = [], pd.Timestamp.now()
+    with requests.Session() as sess:
+        sess.headers.update(UA)
+        for s in symbols:
+            r = sess.get("https://www.nseindia.com/api/corporate-announcements", timeout=30,
+                         params={"index": "equities", "symbol": s, "to_date": f"{now:%d-%m-%Y}",
+                                 "from_date": f"{now - timedelta(days=days):%d-%m-%Y}"})
+            r.raise_for_status()
+            for x in r.json():
+                url = x["attchmntFile"] or ""
+                items.append({"symbol": s, "time": x["sort_date"][:16], "subject": x["desc"],
+                              "text": x["attchmntText"] or "",
+                              "url": url if url.startswith("https://nsearchives.nseindia.") else ""})
+            time.sleep(0.5)
+    items.sort(key=lambda x: x["time"], reverse=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"checked": f"{now:%Y-%m-%d %H:%M}", "days": days, "items": items}, f, indent=1)
+
+
 def _action_factors(subject, prev, opn):
     """Price factors implied by one corporate-action subject line."""
     s, out, gap = subject.lower(), {}, opn / prev

@@ -20,10 +20,15 @@ def _state(out_dir):
     if os.path.exists(path):
         with open(path) as f:
             mtf = json.load(f)
+    path = os.path.join(out_dir, "announcements.json")
+    news = None
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            news = json.load(f)
     picks = _rows(os.path.join(out_dir, "paper_momentum_picks.csv"))
     last = max((p["signal_date"] for p in picks), default=None)
     equity = _rows(os.path.join(out_dir, "paper_momentum_equity.csv"))
-    return {"mtf": mtf, "momentum": {
+    return {"mtf": mtf, "news": news, "momentum": {
         "date": last, "latest": equity[-1] if equity else None,
         "picks": [p["symbol"] for p in picks
                   if p["signal_date"] == last and p["group"] == "momentum30"]}}
