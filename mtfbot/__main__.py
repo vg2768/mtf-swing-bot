@@ -185,6 +185,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.command == "dashboard":
         return dashboard.serve(args.out)
+    if sys.platform == "win32":  # stop Windows sleeping until this command ends
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     if args.command == "paper":
         args.source = "bhavcopy"
     cfg = Config.load(args.config)
