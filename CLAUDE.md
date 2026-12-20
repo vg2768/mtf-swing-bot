@@ -27,6 +27,18 @@ Signals and paper trading only. Do not connect it to a broker or place orders.
   within 10 days of month-end, the picks file never altered, and every `CHECK:` line explained.
   Passing means the process works. It is not evidence for using real money.
 
+## Risk filters for the breakout rules (written 20 December 2026, before any test)
+
+Three optional filters, all off by default: at most 2 positions per sector; no entry when board-meeting
+results are due in the next 5 weekdays; total exposure cap cut from 2x to 1.5x when India VIX closes
+above 20 and to 1x above 25. The settings were chosen in advance. Test these values only, once.
+
+- **Useful** means that in both 2006-2016 and 2017 onwards the maximum drawdown is at least 5 points
+  smaller than without the filter and the average R per trade is no more than 0.01 lower. Trading
+  less makes any losing system lose less, so a smaller loss alone does not count.
+- **Good enough for real money** would also need a positive return after costs above the Nifty 50
+  ETF's, and an average R above zero with t of at least 2, in both periods.
+
 ## MTF breakout paper test (started 15 December 2026)
 
 `paper` also trades the scan's picks on paper with the unchanged backtest rules, costs and interest.
