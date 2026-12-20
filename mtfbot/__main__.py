@@ -17,7 +17,7 @@ import sys
 
 import pandas as pd
 
-from . import backtest, dashboard, data, momentum, papermtf, report, scan as scanmod, strategy, synthetic
+from . import backtest, dashboard, data, filters, momentum, papermtf, report, scan as scanmod, strategy, synthetic
 from .config import Config
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +54,8 @@ def _load(args, cfg):
 
 def cmd_backtest(args, cfg, panel, mask):
     os.makedirs(args.out, exist_ok=True)
-    res = backtest.run(panel, cfg, mask, start=args.bt_start)
+    f = filters.load(cfg, args.data_dir, panel["close"].index[-1], args.start)
+    res = backtest.run(panel, cfg, mask, start=args.bt_start, filters=f)
     full = report.metrics(res.equity, res.trades)
     ins = report.metrics(res.equity, res.trades, end=cfg.oos_start)
     oos = report.metrics(res.equity, res.trades, start=cfg.oos_start)
@@ -198,6 +199,8 @@ def main(argv=None):
     cfg = Config.load(args.config)
     if args.capital:
         cfg.capital = args.capital
+    if args.command != "backtest" and (cfg.max_per_sector or cfg.results_blackout_days or cfg.vix_caps):
+        sys.exit("The risk filters work with the backtest command only.")
     panel, mask = _load(args, cfg)
     print(f"Loaded {panel['close'].shape[1]} symbols, {panel['close'].shape[0]} days "
           f"({panel['close'].index[0].date()} to {panel['close'].index[-1].date()})")

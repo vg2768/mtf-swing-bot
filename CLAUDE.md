@@ -39,6 +39,26 @@ above 20 and to 1x above 25. The settings were chosen in advance. Test these val
 - **Good enough for real money** would also need a positive return after costs above the Nifty 50
   ETF's, and an average R above zero with t of at least 2, in both periods.
 
+**Result (20 December 2026, data to 18 December): none passed. Keep them off.** Return a year,
+maximum drawdown and average R, after costs:
+
+| Filter | 2006-2016 | 2017 onwards | Useful? |
+|---|---|---|---|
+| None | -8.6%, 70.9%, -0.128 | -10.6%, 74.0%, -0.080 | |
+| Sector limit | -7.3%, 67.5%, -0.100 | -8.5%, 64.5%, -0.057 | No (3.4 points in 2006-2016) |
+| Results blackout | -9.5%, 74.0%, -0.149 | -1.0%, 51.4%, +0.026 | No (worse in 2006-2016) |
+| VIX cap | -8.7%, 71.2%, -0.134 | -8.2%, 66.3%, -0.059 | No (no help in 2006-2016) |
+| All three | -7.7%, 67.6%, -0.114 | -2.4%, 56.3%, +0.007 | No (3.3 points in 2006-2016) |
+| Nifty 50 ETF | +10.2%, 59.7% | +13.5%, 36.3% | |
+
+- The results blackout's better figures from 2017 are not evidence of an edge (t = 0.5).
+- It only blocks entries. A trade already open is still held through results.
+- Sector labels are today's and cover about 70-75% of past trades; the rest are not limited.
+- Most 2006 results meetings have no announcement date, and India VIX starts in March 2008.
+- Broker haircut increases have no history to test, so they are not modelled.
+- To repeat: `backtest --source bhavcopy --config FILE --out FOLDER`, where FILE holds, for example,
+  `{"max_per_sector": 2, "results_blackout_days": 5, "vix_caps": [[20, 1.5], [25, 1.0]]}`.
+
 ## MTF breakout paper test (started 15 December 2026)
 
 `paper` also trades the scan's picks on paper with the unchanged backtest rules, costs and interest.

@@ -46,6 +46,11 @@ class Config:
     max_dd_halt: float = 0.15           # drawdown > 15% from peak -> pause entries
     dd_pause_days: int = 20             # length of that pause (trading days)
 
+    # --- optional risk filters, backtest only (off; see mtfbot/filters.py and CLAUDE.md) ---
+    max_per_sector: int = 0             # 2 = at most 2 positions per sector; 0 = off
+    results_blackout_days: int = 0      # 5 = no entry if results are due in 5 weekdays; 0 = off
+    vix_caps: tuple = ()                # ((20, 1.5), (25, 1.0)) = exposure cap above each VIX level
+
     # --- costs (Zerodha-style MTF delivery; adjust for HDFC Securities) ---
     brokerage_pct: float = 0.003        # 0.3% or Rs 20, whichever is lower
     brokerage_cap: float = 20.0

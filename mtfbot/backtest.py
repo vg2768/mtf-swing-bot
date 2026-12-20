@@ -45,7 +45,10 @@ class Result:
     pending: list = field(default_factory=list)    # (symbol, close, atr) to buy at the next open
 
 
-def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False):
+def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False,
+        filters=None):
+    if filters is None and (cfg.max_per_sector or cfg.results_blackout_days or cfg.vix_caps):
+        raise ValueError("risk filters are on but their data was not loaded (mtfbot/filters.py)")
     if ind is None:
         ind = strategy.compute(panel, cfg, mtf_mask)
     o, h, l, c = (panel[k] for k in ("open", "high", "low", "close"))
@@ -95,6 +98,7 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
         i = date_pos[d]
         # ---- 1. fills at the open
         equity_ref = prev_equity
+        cap = filters.exposure_cap(prev_date) if filters else cfg.exposure_cap
         gross = sum(p.qty * (p.last_close if not np.isnan(p.last_close) else p.entry_price)
                     for p in positions.values())
         for sym, sclose, satr in pending:
@@ -111,7 +115,7 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
             rps = entry - stop
             qty = math.floor(cfg.risk_per_trade * equity_ref / rps)
             qty = min(qty, math.floor(cfg.max_position_pct * equity_ref / entry))
-            room = cfg.exposure_cap * equity_ref - gross
+            room = cap * equity_ref - gross
             qty = min(qty, math.floor(max(room, 0) / entry))
             if qty < 1:
                 continue
@@ -200,6 +204,9 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
                     if sym in positions:
                         continue
                     if sym in cooldown and i - cooldown[sym] < cfg.reentry_cooldown:
+                        continue
+                    if filters and (filters.results_due(sym, d) or filters.sector_full(
+                            sym, [*positions, *(x[0] for x in pending)])):
                         continue
                     pending.append((sym, C[i, col[sym]], A[i, col[sym]]))
                     if len(pending) >= cfg.max_positions - len(positions):
