@@ -60,6 +60,6 @@ function draw(d){const m=d.mtf,a=document.getElementById('mtf'),b=document.getEl
  const q=d.momentum;if(!q.date){b.append($('p','The first picks will be recorded in early January 2027.','empty'));return}
  const z=q.latest;tiles(b,[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]])
  b.append($('h3',`Current picks (chosen ${q.date})`),$('p',q.picks.join(', ')))}
-let old='';async function load(){try{const t=await(await fetch('/data.json')).text();if(t!==old){old=t;draw(JSON.parse(t))}}catch(e){document.getElementById('asof').textContent='The dashboard has stopped. Start it again from the terminal.';old=''}}
+let old='';async function load(){try{const t=await(await fetch('data.json')).text();if(t!==old){old=t;draw(JSON.parse(t))}}catch(e){document.getElementById('asof').textContent='Could not load the results. On your computer, start the dashboard again.';old=''}}
 load();setInterval(load,60000);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>old&&draw(JSON.parse(old)),150)})
 </script></body></html>

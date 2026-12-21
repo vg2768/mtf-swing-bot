@@ -152,6 +152,7 @@ def cmd_paper(args, cfg, panel, mask):
                                     os.path.join(args.out, "announcements.json"))
     except Exception as e:                      # only information, so never fail the update
         print(f"  announcements not updated: {e}")
+    dashboard.publish(args.out, os.path.join(ROOT, "docs"))
     print("\nMomentum 30 paper test:")
     path = os.path.join(args.out, "paper_momentum_picks.csv")
     log, added, eq = momentum.track(panel, os.path.join(args.data_dir, "bhav"), path, cfg)

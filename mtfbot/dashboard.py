@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
@@ -32,6 +33,16 @@ def _state(out_dir):
         "date": last, "latest": equity[-1] if equity else None,
         "picks": [p["symbol"] for p in picks
                   if p["signal_date"] == last and p["group"] == "momentum30"]}}
+
+
+def publish(out_dir, docs_dir):
+    """Copy the page and its data to docs_dir, which GitHub Pages publishes."""
+    os.makedirs(docs_dir, exist_ok=True)
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html"),
+                    os.path.join(docs_dir, "index.html"))
+    with open(os.path.join(docs_dir, "data.json"), "w") as f:
+        json.dump(_state(out_dir), f)
+    open(os.path.join(docs_dir, ".nojekyll"), "w").close()
 
 
 def serve(out_dir):

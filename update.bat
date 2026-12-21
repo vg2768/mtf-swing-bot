@@ -7,7 +7,7 @@ set GIT_TERMINAL_PROMPT=0
 echo Started %date% %time% > output\update.log
 python -m mtfbot fetch --source bhavcopy >> output\update.log 2>&1 && python -m mtfbot paper >> output\update.log 2>&1
 if errorlevel 1 goto failed
-git add output >> output\update.log 2>&1
+git add output docs >> output\update.log 2>&1
 git diff --cached --quiet || git commit -q -m "Record paper test results (update of %date%)" >> output\update.log 2>&1
 if errorlevel 1 goto failed
 git push -q origin main >> output\update.log 2>&1
