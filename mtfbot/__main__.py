@@ -37,9 +37,11 @@ def _load(args, cfg):
         return panel, None            # the list already is the universe
     if args.source == "bhavcopy":
         cache = os.path.join(args.data_dir, "bhav")
-        panel = (data.download_bhavcopy(cache, start=args.start)
-                 if args.command == "fetch" or not os.path.isdir(cache)
-                 else data.load_bhavcopy(cache))
+        if args.command == "fetch" or not os.path.isdir(cache):
+            data.download_bhavcopy(cache, start=args.start)
+        if args.command == "fetch":
+            return None, None         # the next command loads the prices
+        panel = data.load_bhavcopy(cache)
         mask = None
         # history stays survivorship-free (point-in-time liquidity universe);
         # today's broker list is applied to the live scan, or to history on request
@@ -152,7 +154,6 @@ def cmd_paper(args, cfg, panel, mask):
                                     os.path.join(args.out, "announcements.json"))
     except Exception as e:                      # only information, so never fail the update
         print(f"  announcements not updated: {e}")
-    dashboard.publish(args.out, os.path.join(ROOT, "docs"))
     print("\nMomentum 30 paper test:")
     path = os.path.join(args.out, "paper_momentum_picks.csv")
     log, added, eq = momentum.track(panel, os.path.join(args.data_dir, "bhav"), path, cfg)
@@ -220,12 +221,15 @@ def main(argv=None):
     if args.command != "backtest" and (cfg.max_per_sector or cfg.results_blackout_days or cfg.vix_caps):
         sys.exit("The risk filters work with the backtest command only.")
     panel, mask = _load(args, cfg)
+    if args.command == "fetch":
+        print("Fetch finished.")
+        return
     print(f"Loaded {panel['close'].shape[1]} symbols, {panel['close'].shape[0]} days "
           f"({panel['close'].index[0].date()} to {panel['close'].index[-1].date()})")
-    if args.command == "fetch":
-        return
     {"backtest": cmd_backtest, "sensitivity": cmd_sensitivity,
      "scan": cmd_scan, "paper": cmd_paper}[args.command](args, cfg, panel, mask)
+    if args.command == "paper":                 # last, so the page has both tests' new results
+        dashboard.publish(args.out, os.path.join(ROOT, "docs"))
 
 
 if __name__ == "__main__":

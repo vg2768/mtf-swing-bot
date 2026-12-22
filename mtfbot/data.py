@@ -171,14 +171,16 @@ def _parse_bhav(raw_csv, d):
 
 
 def download_bhavcopy(cache_dir, start="2005-01-01", end=None, pause=0.35):
-    """Fetch one bhavcopy per weekday into cache_dir/YYYYMMDD.csv (holidays 404 and are skipped)."""
+    """Fetch one bhavcopy per weekday into cache_dir/YYYYMMDD.csv (holidays 404 and are skipped).
+
+    Any other failure raises at the end: a missing day could log momentum picks for the wrong date."""
     import requests
     os.makedirs(cache_dir, exist_ok=True)
     d = pd.Timestamp(start).date()
     end = pd.Timestamp(end).date() if end else date.today()
     sess = requests.Session()
     sess.headers.update(UA)
-    n = 0
+    n, failed = 0, []
     while d <= end:
         path = os.path.join(cache_dir, f"{d:%Y%m%d}.csv")
         miss = path + ".missing"
@@ -193,15 +195,18 @@ def download_bhavcopy(cache_dir, start="2005-01-01", end=None, pause=0.35):
                     if (date.today() - d).days > 3:  # recent days may just not be published yet
                         open(miss, "w").close()      # market holiday
                 else:
+                    failed.append(str(d))
                     print(f"  bhavcopy {d}: HTTP {r.status_code}, will retry next run")
             except Exception as e:
+                failed.append(str(d))
                 print(f"  bhavcopy {d}: {e}")
             time.sleep(pause)
             if n and n % 250 == 0:
                 print(f"  bhavcopy: {n} days fetched, at {d}", flush=True)
         d += timedelta(days=1)
+    if failed:
+        raise RuntimeError(f"prices not downloaded for {', '.join(failed)}; run fetch again")
     download_corporate_actions(cache_dir, start, sess)
-    return load_bhavcopy(cache_dir)
 
 
 # ------------------------------------------------- NSE corporate actions
