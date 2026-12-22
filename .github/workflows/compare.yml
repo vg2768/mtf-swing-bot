@@ -1,0 +1,39 @@
+# Trial: repeats the evening paper update on GitHub's servers and compares it with the results
+# saved from the computer. It is read-only and never saves anything to the repo.
+name: Compare evening update
+on:
+  schedule:
+    - cron: "47 15 * * 1-5"      # 9:17 pm in India, after the computer's 8:45 pm update
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: compare
+env:
+  TZ: Asia/Kolkata
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180          # the first run downloads 20 years of prices
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -q matplotlib==3.11.2 numpy==2.4.2 pandas==3.1.2 requests==2.32.5 yfinance==1.8.0
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/bhav
+          key: bhav-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bhav-
+      - run: python -m mtfbot fetch --source bhavcopy
+      - if: always()              # keep what was downloaded even if some days failed
+        uses: actions/cache/save@v4
+        with:
+          path: data/bhav
+          key: bhav-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: |
+          mkdir cloud
+          cp output/paper_mtf_settings.json cloud/
+          python -m mtfbot paper --out cloud
+      - shell: bash               # this shell also fails the step when the comparison fails
+        run: python tests/compare_results.py output cloud | tee -a "$GITHUB_STEP_SUMMARY"
