@@ -1,25 +1,8 @@
 {
- "first": "2026-12-08",
- "last": "2026-12-21",
+ "first": "2026-12-09",
+ "last": "2026-12-22",
  "broker_list": true,
  "items": [
-  {
-   "symbol": "SANSERA",
-   "date": "2026-12-16",
-   "buyers": [
-    "Kotak Mahindra MF",
-    "SBI MF",
-    "HDFC MF",
-    "HDFC Life Insurance",
-    "Nippon India MF"
-   ],
-   "net_cr": 2518.1,
-   "times": 24.8,
-   "since": -0.02,
-   "delivery": 46.3,
-   "delivery_before": 50.9,
-   "strong": true
-  },
   {
    "symbol": "MPHASIS",
    "date": "2026-12-10",
@@ -46,10 +29,27 @@
     "Invesco MF"
    ],
    "net_cr": 4354.6,
-   "times": 20.9,
-   "since": -1.67,
-   "delivery": 55.6,
-   "delivery_before": 42.9,
+   "times": 27.0,
+   "since": -3.09,
+   "delivery": 56.0,
+   "delivery_before": 46.4,
+   "strong": true
+  },
+  {
+   "symbol": "SANSERA",
+   "date": "2026-12-16",
+   "buyers": [
+    "Kotak Mahindra MF",
+    "SBI MF",
+    "HDFC MF",
+    "HDFC Life Insurance",
+    "Nippon India MF"
+   ],
+   "net_cr": 2518.1,
+   "times": 26.2,
+   "since": -0.99,
+   "delivery": 47.3,
+   "delivery_before": 50.3,
    "strong": true
   },
   {
@@ -81,25 +81,10 @@
     "Nippon India Investment Unit Trust - Nippon India Small And Mid-cap Ef"
    ],
    "net_cr": 1586.0,
-   "times": 14.9,
-   "since": 0.18,
-   "delivery": 46.1,
-   "delivery_before": 44.9,
-   "strong": true
-  },
-  {
-   "symbol": "SHILPAMED",
-   "date": "2026-12-08",
-   "buyers": [
-    "HDFC MF",
-    "SBI Life Insurance",
-    "Abu Dhabi Investment Authority"
-   ],
-   "net_cr": 258.5,
-   "times": 3.9,
-   "since": 5.08,
-   "delivery": 47.6,
-   "delivery_before": 48.1,
+   "times": 15.9,
+   "since": 1.9,
+   "delivery": 46.3,
+   "delivery_before": 47.5,
    "strong": true
   },
   {
@@ -138,32 +123,9 @@
    ],
    "net_cr": 1736.9,
    "times": 2.1,
-   "since": 2.21,
-   "delivery": 50.4,
-   "delivery_before": 53.0,
-   "strong": true
-  },
-  {
-   "symbol": "PAYTM",
-   "date": "2026-12-09",
-   "buyers": [
-    "Morgan Stanley Asia Singapore Pte",
-    "Societe Generale",
-    "BNP Paribas Financial Markets",
-    "Goldman Sachs Bank Europe SE",
-    "Edelweiss MF",
-    "Kotak Mahindra MF",
-    "Norges Bank On Account Of The Government Pension Fund Global",
-    "ICICI Prudential MF",
-    "UTI MF",
-    "Canara HSBC Life Insurance",
-    "Aditya Birla Sun Life MF"
-   ],
-   "net_cr": 1722.1,
-   "times": 2.0,
-   "since": -4.37,
-   "delivery": 56.8,
-   "delivery_before": 39.8,
+   "since": 1.25,
+   "delivery": 49.8,
+   "delivery_before": 53.2,
    "strong": true
   },
   {
@@ -184,10 +146,33 @@
     "Goldman Sachs Bank Europe SE"
    ],
    "net_cr": 901.5,
-   "times": 1.9,
-   "since": -2.24,
-   "delivery": 61.7,
-   "delivery_before": 62.7,
+   "times": 2.0,
+   "since": -2.37,
+   "delivery": 60.1,
+   "delivery_before": 62.8,
+   "strong": true
+  },
+  {
+   "symbol": "PAYTM",
+   "date": "2026-12-09",
+   "buyers": [
+    "Morgan Stanley Asia Singapore Pte",
+    "Societe Generale",
+    "BNP Paribas Financial Markets",
+    "Goldman Sachs Bank Europe SE",
+    "Edelweiss MF",
+    "Kotak Mahindra MF",
+    "Norges Bank On Account Of The Government Pension Fund Global",
+    "ICICI Prudential MF",
+    "UTI MF",
+    "Canara HSBC Life Insurance",
+    "Aditya Birla Sun Life MF"
+   ],
+   "net_cr": 1722.1,
+   "times": 2.0,
+   "since": -5.01,
+   "delivery": 57.3,
+   "delivery_before": 40.3,
    "strong": true
   },
   {
@@ -197,9 +182,9 @@
     "ICICI Prudential MF"
    ],
    "net_cr": 60.1,
-   "times": 13.7,
-   "since": 0.81,
-   "delivery": 35.5,
+   "times": 13.6,
+   "since": -1.62,
+   "delivery": 36.1,
    "delivery_before": 60.5,
    "strong": false
   },
@@ -210,10 +195,23 @@
     "SBI MF"
    ],
    "net_cr": 136.4,
-   "times": 6.9,
-   "since": 3.29,
-   "delivery": 49.9,
-   "delivery_before": 53.9,
+   "times": 6.5,
+   "since": 1.29,
+   "delivery": 48.7,
+   "delivery_before": 54.4,
+   "strong": false
+  },
+  {
+   "symbol": "SYRMA",
+   "date": "2026-12-22",
+   "buyers": [
+    "SBI MF"
+   ],
+   "net_cr": 710.6,
+   "times": 4.0,
+   "since": 0.0,
+   "delivery": 35.2,
+   "delivery_before": 37.0,
    "strong": false
   },
   {
@@ -224,9 +222,9 @@
    ],
    "net_cr": 15.9,
    "times": 1.8,
-   "since": -13.1,
-   "delivery": 29.8,
-   "delivery_before": 24.0,
+   "since": -13.85,
+   "delivery": 27.9,
+   "delivery_before": 24.4,
    "strong": false
   },
   {
@@ -237,9 +235,9 @@
    ],
    "net_cr": 51.8,
    "times": 0.6,
-   "since": 3.88,
-   "delivery": 53.0,
-   "delivery_before": 51.1,
+   "since": 2.04,
+   "delivery": 53.4,
+   "delivery_before": 51.2,
    "strong": false
   },
   {
@@ -250,9 +248,9 @@
    ],
    "net_cr": 27.6,
    "times": 0.6,
-   "since": 2.27,
-   "delivery": 43.3,
-   "delivery_before": 31.5,
+   "since": 0.38,
+   "delivery": 44.5,
+   "delivery_before": 31.2,
    "strong": false
   },
   {
@@ -264,9 +262,9 @@
    ],
    "net_cr": 65.5,
    "times": 0.5,
-   "since": 0.93,
-   "delivery": 51.7,
-   "delivery_before": 53.1,
+   "since": -2.06,
+   "delivery": 50.3,
+   "delivery_before": 53.0,
    "strong": false
   },
   {
@@ -277,9 +275,9 @@
    ],
    "net_cr": 11.4,
    "times": 0.3,
-   "since": -2.03,
-   "delivery": 29.3,
-   "delivery_before": 38.6,
+   "since": -7.15,
+   "delivery": 32.7,
+   "delivery_before": 38.0,
    "strong": false
   },
   {
@@ -290,9 +288,9 @@
    ],
    "net_cr": 236.1,
    "times": 0.2,
-   "since": 3.13,
+   "since": 1.65,
    "delivery": 51.9,
-   "delivery_before": 37.9,
+   "delivery_before": 38.2,
    "strong": false
   },
   {
@@ -303,9 +301,22 @@
    ],
    "net_cr": 30.2,
    "times": 0.2,
-   "since": 16.25,
+   "since": -7.0,
    "delivery": 43.6,
-   "delivery_before": 15.5,
+   "delivery_before": 15.8,
+   "strong": false
+  },
+  {
+   "symbol": "TCI",
+   "date": "2026-12-22",
+   "buyers": [
+    "HDFC MF"
+   ],
+   "net_cr": 0.1,
+   "times": 0.0,
+   "since": 0.0,
+   "delivery": 52.7,
+   "delivery_before": 53.8,
    "strong": false
   }
  ]
