@@ -14,12 +14,13 @@ svg{width:100%;height:260px;display:block}svg text{fill:var(--ink2);font-size:12
 #tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;display:none;white-space:pre}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--ink2);font-size:13px;font-weight:500}th:first-child,td:first-child{text-align:left}
-.news th,.news td{text-align:left}.news td:nth-child(3){white-space:normal;min-width:280px}a{color:var(--s1)}
+.deals th:last-child,.deals td:last-child{white-space:normal;text-align:left;min-width:170px}.news th,.news td{text-align:left}.news td:nth-child(3){white-space:normal;min-width:280px}a{color:var(--s1)}
 .empty{color:var(--ink2);margin:0}code{font-size:13px}
 .ask{display:inline-block;margin:4px 0 16px;padding:11px 16px;border:1px solid var(--s1);border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}.ask:hover,.ask:focus-visible{outline:2px solid var(--s1)}</style></head><body><main>
 <h1>Paper tests</h1><p class="sub" id="asof">Loading…</p><a class="ask" href="https://claude.ai/code/project/chan_01SJYeTcbSWjeENMXWY4acRt?open_in_browser=1#no_universal_links" target="_blank" rel="noopener">Ask NSE research</a>
 <div class="note"><b>Paper only, no real money.</b> The breakout rules lost 9.5% a year in the 2006–2026 backtest. A good few weeks here would not change that.</div>
 <h2>MTF breakout</h2><div id="mtf"></div>
+<h2>Institutional buying</h2><div id="inst"></div>
 <h2>Momentum 30</h2><div id="mom"></div>
 </main><script>
 const $=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
@@ -62,6 +63,12 @@ function draw(d){const m=d.mtf,a=document.getElementById('mtf'),b=document.getEl
   const nw=d.news,ln=x=>{if(!x.url)return'';const e=$('a','Open');e.href=x.url;e.target='_blank';e.rel='noreferrer';return e}
   table(a,'Company announcements for open trades'+(nw?` (last ${nw.days} days, checked ${nw.checked})`:''),['Stock','Time','Announcement','File'],nw?nw.items.map(x=>[x.symbol,x.time,x.subject+': '+x.text,ln(x)]):[],nw?'None.':'Not checked yet.');a.lastChild.classList.add('news')
   table(a,'Closed trades',['Stock','Bought','Sold','Entry','Exit','Qty','Reason','Profit','Return'],[...m.closed].reverse().map(t=>[t.symbol,t.entry_date,t.exit_date,px(t.entry),px(t.exit),t.qty,t.reason,rs(t.pnl),pc(100*t.pnl/(t.qty*t.entry))]),'None yet.')}
+ const v=d.deals,c=document.getElementById('inst');c.replaceChildren()
+ if(v){const own=new Set(m?m.open.map(p=>p.symbol):[]),dl=x=>x.delivery==null?'':Math.round(x.delivery)+'%'+(x.delivery_before==null?'':` (was ${Math.round(x.delivery_before)}%)`)
+  c.append($('p',`Stocks${v.broker_list?' on your broker\'s MTF list':''} that well-known institutions bought, after taking off their sales, in NSE's bulk and block deals from ${v.first} to ${v.last}. Information only: this is not a buy signal, and the paper tests don't use it.`,'sub'))
+  table(c,'Net buying, strongest first',['Stock','Latest deal','Net bought (Rs crore)','Compared with a normal day','Price since the deal','Delivery','Buyers'],v.items.map(x=>[(x.strong?'★ ':'')+x.symbol+(own.has(x.symbol)?' (in paper test)':''),x.date,x.net_cr.toLocaleString('en-IN'),x.times<.1?'under 0.1×':x.times+'×',x.since==null?'':pc(x.since),dl(x),x.buyers.slice(0,3).join(', ')+(x.buyers.length>3?` and ${x.buyers.length-3} more`:'')]),'None.');c.lastChild.classList.add('deals')
+  c.append($('p','★ means the buying was at least one normal day\'s trading, and either buyers from different groups took part or delivery rose by 10 points or more. Delivery is the share of trades kept rather than sold the same day, leaving out days with bulk or block deals; "was" is the 20 trading days before.','sub'))}
+ else c.append($('p','Not checked yet. The next update fills this in.','empty'))
  const q=d.momentum;if(!q.date){b.append($('p','The first picks will be recorded in early January 2027.','empty'));return}
  const z=q.latest;tiles(b,[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]])
  b.append($('h3',`Current picks (chosen ${q.date})`),$('p',q.picks.join(', ')))}

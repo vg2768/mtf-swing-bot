@@ -1,0 +1,312 @@
+{
+ "first": "2026-12-08",
+ "last": "2026-12-21",
+ "broker_list": true,
+ "items": [
+  {
+   "symbol": "SANSERA",
+   "date": "2026-12-16",
+   "buyers": [
+    "Kotak Mahindra MF",
+    "SBI MF",
+    "HDFC MF",
+    "HDFC Life Insurance",
+    "Nippon India MF"
+   ],
+   "net_cr": 2518.1,
+   "times": 24.8,
+   "since": -0.02,
+   "delivery": 46.3,
+   "delivery_before": 50.9,
+   "strong": true
+  },
+  {
+   "symbol": "MPHASIS",
+   "date": "2026-12-10",
+   "buyers": [
+    "ICICI Prudential MF",
+    "Societe Generale",
+    "Edelweiss MF",
+    "SBI Life Insurance",
+    "Tata MF",
+    "Morgan Stanley Asia Singapore Pte",
+    "Sundaram MF",
+    "HDFC Standard Life Insurance",
+    "Vanguard Group",
+    "Bajaj Life Insurance",
+    "ICICI Prudential Life Insurance",
+    "Citigroup Global Markets Singapore Pte Limited",
+    "Kotak Mahindra MF",
+    "HDFC MF",
+    "Norges Bank On Account Of The Government Pension Fund Global",
+    "Goldman Sachs Bank Europe SE",
+    "Canara HSBC Life Insurance",
+    "Quant MF",
+    "The Prudential Assurance Company Limited",
+    "Invesco MF"
+   ],
+   "net_cr": 4354.6,
+   "times": 20.9,
+   "since": -1.67,
+   "delivery": 55.6,
+   "delivery_before": 42.9,
+   "strong": true
+  },
+  {
+   "symbol": "HONASA",
+   "date": "2026-12-17",
+   "buyers": [
+    "Motilal Oswal MF",
+    "Mirae Asset MF",
+    "Morgan Stanley Asia Singapore Pte",
+    "SBI MF",
+    "Franklin Templeton MF",
+    "ICICI Prudential MF",
+    "Abu Dhabi Investment Authority",
+    "ICICI Life Insurance",
+    "Baroda BNP Paribas MF",
+    "Bofa Securities Europe SA",
+    "BNP Paribas Financial Markets",
+    "Whiteoak Capital MF",
+    "HDFC Standard Life Insurance",
+    "Norges Bank On Account Of The Government Pension Fund Global",
+    "Bajaj Life Insurance",
+    "Aditya Birla Sun Life MF",
+    "HSBC MF",
+    "FTIF - Templeton Asian Smaller Companies Fund",
+    "Nippon India Investment Unit Trust-nippon India Ef",
+    "Kuwait Investment Authority",
+    "Templeton Global Investment Trust",
+    "FTIF - Templeton Emerging Markets Smaller Companies Fund",
+    "Nippon India Investment Unit Trust - Nippon India Small And Mid-cap Ef"
+   ],
+   "net_cr": 1586.0,
+   "times": 14.9,
+   "since": 0.18,
+   "delivery": 46.1,
+   "delivery_before": 44.9,
+   "strong": true
+  },
+  {
+   "symbol": "SHILPAMED",
+   "date": "2026-12-08",
+   "buyers": [
+    "HDFC MF",
+    "SBI Life Insurance",
+    "Abu Dhabi Investment Authority"
+   ],
+   "net_cr": 258.5,
+   "times": 3.9,
+   "since": 5.08,
+   "delivery": 47.6,
+   "delivery_before": 48.1,
+   "strong": true
+  },
+  {
+   "symbol": "MEESHO",
+   "date": "2026-12-10",
+   "buyers": [
+    "Societe Generale - ODI",
+    "BNP Paribas Financial Markets-odi",
+    "Goldman Sachs Bank Europe SE - ODI",
+    "Goldman Sachs Investments (mauritius) I Limited",
+    "Morgan Stanley Asia (singapore) Pte. - ODI",
+    "William Blair Emerging Markets Growth Collective Investment Fund",
+    "Fidelity Investment Trust : Fidelity Emerging Markets Fund",
+    "Bajaj Life Insurance",
+    "Government Pension Fund Global",
+    "HDFC MF",
+    "Axis MF",
+    "California State Teachers' Retirement System",
+    "William Blair Emerging Markets Growth Fund",
+    "Florida Retirement System - William Blair Investment Management LLC [emerging Markets]",
+    "Kotak Mahindra MF",
+    "Motilal Oswal MF",
+    "Fidelity Rutland Square Trust Ii: Strategic Advisers Fidelity Em Mkt As Managed By Fiam LLC",
+    "New York State Common Retirement Fund",
+    "William Blair Emerging Markets Growth Pooled Fund",
+    "Fidelity Rutland Square Trust Ii: Strategic Advisers Fidelity Em Mkt Fd As Managed By Fiam LLC",
+    "William Blair Emerging Markets Growth Fund LLC",
+    "Fidelity Rutland Square Trust Ii: Strategic Advisers Em Mkt Fd As Managed By Fiam LLC",
+    "Public Employees Pension Plan",
+    "Oregon Public Employees Retirement System Managed Through William Blair And Company LLC",
+    "The Walt Disney Company Retirement Plan Master Trust - William Blair & Company",
+    "Fidelity Emerging Markets Opportunities Fund",
+    "William Blair Sicav - Emerging Markets Growth Fund",
+    "Citi Retirement Savings Plan- William Blair Investment Management LLC",
+    "Citigroup Pension Plan - William Blair Investment Management LLC"
+   ],
+   "net_cr": 1736.9,
+   "times": 2.1,
+   "since": 2.21,
+   "delivery": 50.4,
+   "delivery_before": 53.0,
+   "strong": true
+  },
+  {
+   "symbol": "PAYTM",
+   "date": "2026-12-09",
+   "buyers": [
+    "Morgan Stanley Asia Singapore Pte",
+    "Societe Generale",
+    "BNP Paribas Financial Markets",
+    "Goldman Sachs Bank Europe SE",
+    "Edelweiss MF",
+    "Kotak Mahindra MF",
+    "Norges Bank On Account Of The Government Pension Fund Global",
+    "ICICI Prudential MF",
+    "UTI MF",
+    "Canara HSBC Life Insurance",
+    "Aditya Birla Sun Life MF"
+   ],
+   "net_cr": 1722.1,
+   "times": 2.0,
+   "since": -4.37,
+   "delivery": 56.8,
+   "delivery_before": 39.8,
+   "strong": true
+  },
+  {
+   "symbol": "LENSKART",
+   "date": "2026-12-18",
+   "buyers": [
+    "Morgan Stanley Asia Singapore Pte",
+    "Societe Generale",
+    "Axis MF",
+    "Max Life Insurance",
+    "Kotak Mahindra MF",
+    "SBI MF",
+    "Bajaj Allianz Life Insurance",
+    "Aditya Birla Sun Life MF",
+    "UTI MF",
+    "HDFC MF",
+    "Edelweiss MF",
+    "Goldman Sachs Bank Europe SE"
+   ],
+   "net_cr": 901.5,
+   "times": 1.9,
+   "since": -2.24,
+   "delivery": 61.7,
+   "delivery_before": 62.7,
+   "strong": true
+  },
+  {
+   "symbol": "GRINFRA",
+   "date": "2026-12-17",
+   "buyers": [
+    "ICICI Prudential MF"
+   ],
+   "net_cr": 60.1,
+   "times": 13.7,
+   "since": 0.81,
+   "delivery": 35.5,
+   "delivery_before": 60.5,
+   "strong": false
+  },
+  {
+   "symbol": "BLACKBUCK",
+   "date": "2026-12-09",
+   "buyers": [
+    "SBI MF"
+   ],
+   "net_cr": 136.4,
+   "times": 6.9,
+   "since": 3.29,
+   "delivery": 49.9,
+   "delivery_before": 53.9,
+   "strong": false
+  },
+  {
+   "symbol": "STUDDS",
+   "date": "2026-12-14",
+   "buyers": [
+    "PGIM India Equity Growth Opportunities Fund Series II"
+   ],
+   "net_cr": 15.9,
+   "times": 1.8,
+   "since": -13.1,
+   "delivery": 29.8,
+   "delivery_before": 24.0,
+   "strong": false
+  },
+  {
+   "symbol": "POONAWALLA",
+   "date": "2026-12-14",
+   "buyers": [
+    "Kotak Mahindra MF"
+   ],
+   "net_cr": 51.8,
+   "times": 0.6,
+   "since": 3.88,
+   "delivery": 53.0,
+   "delivery_before": 51.1,
+   "strong": false
+  },
+  {
+   "symbol": "SAMBHV",
+   "date": "2026-12-18",
+   "buyers": [
+    "Mahindra Manulife MF Small Cap Fund"
+   ],
+   "net_cr": 27.6,
+   "times": 0.6,
+   "since": 2.27,
+   "delivery": 43.3,
+   "delivery_before": 31.5,
+   "strong": false
+  },
+  {
+   "symbol": "SHADOWFAX",
+   "date": "2026-12-11",
+   "buyers": [
+    "Smallcap World Fund Inc",
+    "American Funds Insurance Series Global Small Capitalization Fund"
+   ],
+   "net_cr": 65.5,
+   "times": 0.5,
+   "since": 0.93,
+   "delivery": 51.7,
+   "delivery_before": 53.1,
+   "strong": false
+  },
+  {
+   "symbol": "BALUFORGE",
+   "date": "2026-12-14",
+   "buyers": [
+    "Morgan Stanley Asia Singapore Pte"
+   ],
+   "net_cr": 11.4,
+   "times": 0.3,
+   "since": -2.03,
+   "delivery": 29.3,
+   "delivery_before": 38.6,
+   "strong": false
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-16",
+   "buyers": [
+    "Bofa Securities Europe SA"
+   ],
+   "net_cr": 236.1,
+   "times": 0.2,
+   "since": 3.13,
+   "delivery": 51.9,
+   "delivery_before": 37.9,
+   "strong": false
+  },
+  {
+   "symbol": "HUBTOWN",
+   "date": "2026-12-11",
+   "buyers": [
+    "Nomura Singapore Limited"
+   ],
+   "net_cr": 30.2,
+   "times": 0.2,
+   "since": 16.25,
+   "delivery": 43.6,
+   "delivery_before": 15.5,
+   "strong": false
+  }
+ ]
+}
