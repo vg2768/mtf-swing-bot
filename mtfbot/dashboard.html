@@ -1,77 +1,273 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paper tests</title>
 <style>
-:root{color-scheme:light;--bg:#f6f6f5;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e3e3e1;--s1:#2a78d6;--s2:#eb6834;--warn:#fbb315}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#a5a5a5;--line:#333;--s1:#338ced;--s2:#e76624}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:auto;padding:24px 16px 48px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:32px 0 8px}h3{font-size:15px;margin:20px 0 6px}
-.sub{color:var(--ink2);margin:2px 0 0}.note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;margin:16px 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.tile span{color:var(--ink2);font-size:13px;display:block}.tile b{font-size:21px;font-weight:600}
-.card{margin-top:12px;position:relative}.legend{display:flex;gap:18px;color:var(--ink2);font-size:13px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-svg{width:100%;height:260px;display:block}svg text{fill:var(--ink2);font-size:12px}
-#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;display:none;white-space:pre}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--ink2);font-size:13px;font-weight:500}th:first-child,td:first-child{text-align:left}
-.deals th:last-child,.deals td:last-child{white-space:normal;text-align:left;min-width:170px}.news th,.news td{text-align:left}.news td:nth-child(3){white-space:normal;min-width:280px}a{color:var(--s1)}
-.empty{color:var(--ink2);margin:0}code{font-size:13px}
-.ask{display:inline-block;margin:4px 0 16px;padding:11px 16px;border:1px solid var(--s1);border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}.ask:hover,.ask:focus-visible{outline:2px solid var(--s1)}</style></head><body><main>
-<h1>Paper tests</h1><p class="sub" id="asof">Loading…</p><a class="ask" href="https://claude.ai/code/project/chan_01SJYeTcbSWjeENMXWY4acRt?open_in_browser=1#no_universal_links" target="_blank" rel="noopener">Ask NSE research</a>
-<div class="note"><b>Paper only, no real money.</b> The breakout rules lost 9.5% a year in the 2006–2026 backtest. A good few weeks here would not change that.</div>
-<h2>MTF breakout</h2><div id="mtf"></div>
-<h2>Institutional buying</h2><div id="inst"></div>
-<h2>Momentum 30</h2><div id="mom"></div>
-</main><script>
-const $=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
-const rs=n=>(n<0?'-':'')+'Rs '+Math.abs(Math.round(n)).toLocaleString('en-IN'),pc=n=>(n>=0?'+':'')+n.toFixed(2)+'%'
+:root{color-scheme:light;--bg:#f3f5f7;--surf:#fff;--surf2:#dbe2e9;--ink:#15202b;--ink2:#52606d;--line:#d8dfe6;--acc:#1c5fb8;--s1:#2a78d6;--s2:#eb6834;--up:#0f6f46;--down:#b3302a;--note:#fdf3d7;--noteink:#574100}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1419;--surf:#151d24;--surf2:#33424f;--ink:#e8edf2;--ink2:#a3b0bc;--line:#2a3641;--acc:#7db5f8;--s1:#338ced;--s2:#e76624;--up:#52c88f;--down:#f28f84;--note:#2b2410;--noteink:#f0d999}}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--ink2) var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--acc);color:var(--bg)}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1{font-size:17px;font-weight:650}h2{font-size:22px;font-weight:650;line-height:1.25;text-wrap:balance}h3{font-size:16px;font-weight:650;margin:32px 0 10px}
+.sub{color:var(--ink2);max-width:72ch}.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--ink2)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;background:var(--surf);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.paper{font-size:13px;color:var(--noteink);background:var(--note);border-radius:4px;padding:2px 8px;margin-left:10px;white-space:nowrap}
+.brand{display:flex;align-items:center;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1;align-self:stretch}
+nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink2);text-decoration:none;font-weight:550;border-bottom:3px solid transparent;border-top:3px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+nav svg{display:none}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{filter:brightness(.92)}
+main{max-width:1120px;margin:auto;padding:28px 24px 64px}
+.head{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.msg{background:var(--note);color:var(--noteink);border-radius:6px;padding:12px 16px;margin-bottom:20px}.msg .btn{margin-top:10px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:8px}
+
+.perf{display:grid;grid-template-columns:270px 1fr;gap:8px 32px;padding:22px 24px}
+.value{font-size:32px;font-weight:650;line-height:1.15;letter-spacing:-.015em;margin:2px 0 14px}
+.vs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline}.vs dt{color:var(--ink2);display:flex;align-items:center;gap:8px}.vs dd{text-align:right;font-weight:650}
+.key{width:14px;height:3px;border-radius:2px;flex:none}
+.lead{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.plot{position:relative;min-width:0}.plot svg{width:100%;height:240px;display:block;touch-action:pan-y}.plot text{fill:var(--ink2);font-size:12px}.plot text.end{fill:var(--ink);font-weight:650;font-size:13px}
+.tip{position:absolute;top:8px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:7px 11px;font-size:13px;white-space:pre;display:none}
+.astable{grid-column:1/-1}.astable summary{color:var(--acc);cursor:pointer;width:max-content;padding:6px 0}
+.astable table{border-collapse:collapse;width:100%;max-width:520px}.astable th,.astable td{text-align:right;padding:5px 0 5px 16px;border-top:1px solid var(--line);font-weight:400}.astable th:first-child,.astable td:first-child{text-align:left;padding-left:0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+.split{display:flex;gap:2px;height:22px;margin:12px 0 14px}.split i{display:block;min-width:3px}.split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}.split i:only-child{border-radius:4px}
+.money{padding:16px 20px 18px}.money dl{display:grid;gap:7px}.money dl div{display:flex;justify-content:space-between;gap:16px}.money dt{display:flex;align-items:center;gap:8px;color:var(--ink2)}.money dt i{width:11px;height:11px;border-radius:3px}.money dd{font-weight:600}
+.money .sub{font-size:13px;margin-top:12px}
+.check a{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:11px 20px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}.check a:first-child{border-top:0;border-radius:8px 8px 0 0}.check a:last-child{border-radius:0 0 8px 8px}
+.check a:hover{background:var(--bg)}.check span{color:var(--ink2);font-size:13px;grid-column:1/-1}.check b{font-weight:600;overflow-wrap:anywhere}.check em{font-style:normal;color:var(--ink2);text-align:right}
+
+.trade{border-top:1px solid var(--line)}.trade:first-child{border-top:0}
+.trade summary{display:grid;grid-template-columns:150px 1fr 90px 110px 20px;gap:20px;align-items:center;padding:14px 20px;cursor:pointer;list-style:none}.trade summary::-webkit-details-marker{display:none}
+.trade summary:hover{background:var(--bg)}.trade:first-child summary{border-radius:8px 8px 0 0}.trade:last-child:not([open]) summary{border-radius:0 0 8px 8px}
+.name b{display:block;font-weight:650}.name span{font-size:13px;color:var(--ink2)}
+.num{text-align:right;font-weight:650}.pl{text-align:right}
+.chev{width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:2;transition:transform .18s cubic-bezier(.2,.8,.2,1)}details[open]>summary .chev{transform:rotate(180deg)}
+.rail{position:relative;height:18px;margin:0 7px}.rail::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--surf2)}
+.rail i{position:absolute;top:7px;height:4px}.rail u{position:absolute;top:2px;width:2px;height:14px;margin-left:-1px;background:var(--ink2)}.rail b{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--surf)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 24px;padding:4px 20px 20px}.more dt{font-size:13px;color:var(--ink2)}.more dd{font-weight:600}
+
+.grid{width:100%;border-collapse:collapse}.grid th{font-size:13px;font-weight:500;color:var(--ink2);text-align:right;padding:10px 14px;vertical-align:bottom}.grid td{padding:12px 14px;text-align:right;border-top:1px solid var(--line);vertical-align:top}
+.grid td{white-space:nowrap}.grid td.wide{white-space:normal}.grid .l{text-align:left}.grid td:first-child,.grid th:first-child{padding-left:20px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;background:var(--surf2);color:var(--ink);margin:3px 4px 0 0}.tag.on{background:var(--acc);color:var(--bg)}
+.mag{height:5px;border-radius:0 3px 3px 0;background:var(--ink2);margin:6px 0 0;min-width:2px}
+.buyers{max-width:300px}.buyers summary{cursor:pointer}.buyers summary::marker{color:var(--ink2)}.buyers ul{list-style:none;margin-top:6px;color:var(--ink2);font-size:13px}.buyers li{padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips button{min-height:36px;padding:0 13px;border-radius:6px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;cursor:pointer}.chips button:hover{border-color:var(--ink2)}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.item{display:grid;grid-template-columns:130px 1fr auto;gap:4px 20px;padding:15px 20px;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item p{max-width:75ch;overflow-wrap:anywhere}.item .txt{color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{padding:22px 24px}.empty b{display:block;margin-bottom:4px}.empty p{color:var(--ink2);max-width:68ch}
+.picks{columns:5 130px;padding:16px 20px;list-style:none}.picks li{padding:4px 0;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,1fr)}.figs div{padding:16px 20px;border-left:1px solid var(--line)}.figs div:first-child{border-left:0}.figs dt{color:var(--ink2)}.figs dd{font-size:20px;font-weight:650}
+.foot{margin-top:14px;font-size:13px}
+.skel{height:280px;background:var(--surf2);opacity:.6}
+
+@media(max-width:860px){
+ .bar{height:54px;padding:0 16px;justify-content:space-between;gap:12px}
+ nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surf);border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+ nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:5px 0 3px;font-size:12px;min-width:0}nav a[aria-current]{color:var(--acc);border-color:var(--acc) transparent transparent}
+ .long{display:none}
+ nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+ .perf{grid-template-columns:1fr;padding:18px 16px}.plot{margin-top:10px}.plot svg{height:210px}
+ .two{grid-template-columns:1fr}
+ .trade summary{grid-template-columns:1fr auto auto;gap:6px 12px;padding:14px 16px}.trade .range{grid-column:1/-1;grid-row:2}.trade .pl{display:none}
+ .more{grid-template-columns:1fr 1fr;padding:4px 16px 18px}
+ .grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.grid,.grid tbody{display:block}
+ .grid tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:15px 16px;border-top:1px solid var(--line)}.grid tbody tr:first-child{border-top:0}
+ .grid td,.grid td:first-child{display:block;padding:0;border:0;text-align:left}.grid td:nth-child(-n+2){font-size:16px}.grid td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--ink2)}
+ .grid .wide{grid-column:1/-1}.buyers{max-width:none}.buyers summary{padding:4px 0}
+ .item{grid-template-columns:1fr auto;padding:15px 16px}.item p{grid-column:1/-1}.item .when{text-align:right;grid-row:1;grid-column:2}
+ .figs{grid-template-columns:1fr}.figs div{border-left:0;border-top:1px solid var(--line)}.figs div:first-child{border-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="bar">
+<div class="brand"><h1>Paper tests</h1><span class="paper">No real money</span></div>
+<nav aria-label="Sections">
+<a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg>Overview</a>
+<a href="#trades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/></svg>Trades</a>
+<a href="#institutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/></svg>Institutions</a>
+<a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>News</a>
+<a href="#momentum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M10 20v-9M15 20V8M20 20V4"/></svg>Momentum</a>
+</nav>
+<a class="btn" href="https://claude.ai/code/project/chan_01SJYeTcbSWjeENMXWY4acRt?open_in_browser=1#no_universal_links" target="_blank" rel="noopener" aria-label="Ask NSE research">Ask NSE<span class="long">&nbsp;research</span></a>
+</div></header>
+<main>
+<div id="msg" class="msg" role="status" hidden></div>
+<section id="v-overview"><div class="panel skel" aria-label="Loading"></div></section>
+<section id="v-trades" hidden></section><section id="v-institutions" hidden></section><section id="v-news" hidden></section><section id="v-momentum" hidden></section>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const id=x=>document.getElementById(x)
+// All text goes in through textContent, so nothing in the data can run as code.
+const $=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null));return e}
+const link=(href,cls,...kids)=>{const e=$('a',cls,...kids);e.href=href;return e}
+const rs=n=>(n<0?'−':'')+'Rs '+Math.abs(Math.round(n)).toLocaleString('en-IN')
+const srs=n=>(n>=0?'+':'−')+'Rs '+Math.abs(Math.round(n)).toLocaleString('en-IN')
+const pc=(n,d=2)=>(n>=0?'+':'−')+Math.abs(n).toFixed(d)+'%'
 const px=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
-function tiles(box,list){const d=$('div',null,'tiles');for(const[a,b]of list){const t=$('div',null,'tile');t.append($('span',a),$('b',b));d.append(t)}box.append(d)}
-function table(box,title,heads,rows,empty){box.append($('h3',title));if(!rows.length){box.append($('p',empty,'empty'));return}
- const w=$('div',null,'wrap'),t=$('table'),h=$('thead'),hr=$('tr'),b=$('tbody');heads.forEach(x=>hr.append($('th',x)));h.append(hr)
- rows.forEach(r=>{const tr=$('tr');r.forEach(x=>{const c=$('td');c.append(x);tr.append(c)});b.append(tr)});t.append(h,b);w.append(t);box.append(w)}
-function chart(box,m){const c=$('div',null,'card');box.append(c)
- if(m.dates.length<2){c.append($('p','The chart starts after the next trading day is added.','empty'));return}
- const S=[['MTF breakout',m.mtf,'--s1'],['Nifty 50 ETF',m.nifty,'--s2']],lg=$('div',null,'legend')
- S.forEach(s=>{const e=$('span'),i=$('i');i.style.background=`var(${s[2]})`;e.append(i,s[0]);lg.append(e)});c.append(lg)
- const W=Math.max(c.clientWidth-30,280),H=260,L=86,R=12,T=14,B=26,n=m.dates.length,all=[...m.mtf,...m.nifty]
- let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.08||hi*.01;lo-=pad;hi+=pad
- const X=i=>L+i*(W-L-R)/(n-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo),N='http://www.w3.org/2000/svg'
- const mk=(t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;svg.append(e);return e}
- const svg=document.createElementNS(N,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Paper value of the MTF breakout test and the Nifty 50 ETF');c.append(svg)
- for(let k=0;k<4;k++){const v=lo+(hi-lo)*k/3,y=Y(v);mk('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)'});mk('text',{x:L-8,y:y+4,'text-anchor':'end'},rs(v))}
- mk('text',{x:L,y:H-6},m.dates[0]);mk('text',{x:W-R,y:H-6,'text-anchor':'end'},m.dates[n-1])
- S.forEach(s=>mk('polyline',{points:s[1].map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:`var(${s[2]})`,'stroke-width':2,'stroke-linejoin':'round'}))
- const cur=mk('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'}),tip=$('div');tip.id='tip';c.append(tip)
- svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)*W/b.width-L)/((W-L-R)/(n-1)))))
-  cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');tip.textContent=m.dates[i]+S.map(s=>`\n${s[0]}: ${rs(s[1][i])}`).join('');tip.style.display='block'
-  tip.style.left=Math.min(X(i)+24,c.clientWidth-tip.offsetWidth-8)+'px';tip.style.top='48px'}
+const day=(s,y=true)=>{const[a,b,c]=s.slice(0,10).split('-');return `${+c} ${MON[b-1]}`+(y?' '+a:'')}
+const tone=n=>n>=0?'up':'down'
+const chev=()=>{const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('class','chev');s.setAttribute('viewBox','0 0 16 16');s.setAttribute('aria-hidden','true');p.setAttribute('d','M3 6l5 5 5-5');s.append(p);return s}
+const pairs=(cls,list)=>$('dl',cls,...list.map(([a,b,c])=>$('div','',$('dt','',a),$('dd',c||'',b))))
+const empty=(title,text)=>{const e=$('div','panel empty',$('b','',title));if(text)e.append($('p','',text));return e}
+const head=(title,note)=>$('div','head',$('h2','',title),note?$('p','sub',note):null)
+const swatch=c=>{const i=$('i');i.style.background=c;return i}
+let D=null,strongOnly=false,newsFor=''
+
+function figures(m){
+ const inv=m.open.reduce((s,p)=>s+p.qty*p.last,0),own=inv-m.borrowed
+ return{inv,own,share:inv?own/inv:1,cash:Math.max(m.equity-own,0)}}
+
+function chart(box,m){
+ box.replaceChildren()
+ const n=m.dates.length
+ if(n<2){box.append($('p','sub','The chart starts after the next trading day is added.'));return}
+ const S=[['MTF breakout',m.mtf,'--s1'],['Nifty 50 ETF',m.nifty,'--s2']].map(([a,v,c])=>[a,v,c,v.map(x=>100*(x/m.capital-1))])
+ const W=Math.max(box.clientWidth,260),H=W<500?210:240,L=48,R=64,T=14,B=26,all=[0,...S[0][3],...S[1][3]]
+ let lo=Math.min(...all),hi=Math.max(...all)
+ const step=[.1,.25,.5,1,2,5,10,20,50,100].find(s=>(hi-lo)/s<=5)||200;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step
+ const X=i=>L+i*(W-L-R)/(n-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo),svg=document.createElementNS(NS,'svg')
+ const mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;svg.append(e);return e}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img')
+ svg.setAttribute('aria-label',`Return since ${day(m.start)}: MTF breakout ${pc(S[0][3].at(-1))}, Nifty 50 ETF ${pc(S[1][3].at(-1))}`)
+ const dp=step<1?(step===.25?2:1):0
+ for(let v=lo;v<=hi+step/2;v+=step){const z=Math.abs(v)<1e-9;mk('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:z?'var(--ink2)':'var(--line)'});mk('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},z?'0%':pc(v,dp))}
+ mk('text',{x:L,y:H-6},day(m.dates[0],false));mk('text',{x:W-R,y:H-6,'text-anchor':'end'},day(m.dates[n-1],false))
+ let ys=S.map(s=>Y(s[3].at(-1))+4);if(Math.abs(ys[0]-ys[1])<16){const up=ys[0]<=ys[1]?0:1,mid=(ys[0]+ys[1])/2;ys[up]=mid-8;ys[1-up]=mid+8}
+ S.forEach((s,k)=>{mk('polyline',{points:s[3].map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:`var(${s[2]})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'})
+  mk('circle',{cx:X(n-1),cy:Y(s[3].at(-1)),r:4.5,fill:`var(${s[2]})`,stroke:'var(--surf)','stroke-width':2});mk('text',{x:X(n-1)+10,y:ys[k],class:'end'},pc(s[3].at(-1)))})
+ const cur=mk('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'}),tip=$('div','tip');box.append(svg,tip)
+ svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)*W/b.width-L)/((W-L-R)/(n-1)))))
+  cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible')
+  tip.textContent=day(m.dates[i])+S.map(s=>`\n${s[0]}  ${pc(s[3][i])}  ${rs(s[1][i])}`).join('');tip.style.display='block'
+  const x=X(i)*b.width/W,w=tip.offsetWidth;tip.style.left=Math.max(0,x+14+w>box.clientWidth?x-w-14:x+14)+'px'}
  svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');tip.style.display='none'}}
-function draw(d){const m=d.mtf,a=document.getElementById('mtf'),b=document.getElementById('mom');a.replaceChildren();b.replaceChildren()
- document.getElementById('asof').textContent=m?`Prices up to ${m.as_of}. The page checks for new results every minute.`:'No results yet. Run the paper command first.'
- if(m){const g=(m.equity/m.capital-1)*100,nf=(m.nifty.at(-1)/m.capital-1)*100,wins=m.closed.filter(t=>t.pnl>0).length
-  a.append($('p',`Started ${m.start} with ${rs(m.capital)}. `+(m.broker_list?'Limited to your broker\'s MTF list.':'Uses the full scan, because no broker MTF list was supplied.')+(m.new_entries_on?' Market filter: new entries allowed.':' Market filter: new entries off.'),'sub'))
-  tiles(a,[['Paper value',rs(m.equity)],['Return after costs',pc(g)],['Nifty 50 ETF',pc(nf)],['Open trades',m.open.length],['Closed trades (won)',`${m.closed.length} (${wins})`]])
-  const inv=m.open.reduce((s,p)=>s+p.qty*p.last,0),own=inv-m.borrowed
-  a.append($('h3','Money in stocks'));tiles(a,[['In stocks, at last close',rs(inv)],['Your own money',rs(own)],['Borrowed (MTF)',rs(m.borrowed)],['Cash not invested',rs(Math.max(m.equity-own,0))]])
-  a.append($('p','Paper value is a little lower than your own money because it takes off the charges for selling everything.','sub'))
-  chart(a,m)
-  table(a,'Paper buys at the next open',['Stock','Signal close','Approx. stop'],m.pending.map(p=>[p.symbol,px(p.close),px(p.stop)]),'None.')
-  const sh=inv?own/inv:1
-  table(a,'Open trades',['Stock','Bought','Entry','Qty','Last close','Value','Your money','Borrowed','Stop','Target','Profit before exit costs','Return','Return on your money'],m.open.map(p=>[p.symbol,p.entry_date,px(p.entry),p.qty,px(p.last),rs(p.qty*p.last),rs(p.qty*p.last*sh),rs(p.qty*p.last*(1-sh)),px(p.stop),px(p.target),rs(p.pnl),pc(100*p.pnl/(p.qty*p.entry)),pc(100*p.pnl/(p.qty*p.entry*sh))]),'None yet.')
-  if(m.borrowed>0)a.append($('p',`The broker lends against the whole account, not each stock, so the borrowed amount is split across stocks by value: ${Math.round(100*(1-sh))}% of each is borrowed. Return on your money is the profit divided by your share of the cost, so borrowing makes gains and losses bigger.`,'sub'))
-  const nw=d.news,ln=x=>{if(!x.url)return'';const e=$('a','Open');e.href=x.url;e.target='_blank';e.rel='noreferrer';return e}
-  table(a,'Company announcements for open trades'+(nw?` (last ${nw.days} days, checked ${nw.checked})`:''),['Stock','Time','Announcement','File'],nw?nw.items.map(x=>[x.symbol,x.time,x.subject+': '+x.text,ln(x)]):[],nw?'None.':'Not checked yet.');a.lastChild.classList.add('news')
-  table(a,'Closed trades',['Stock','Bought','Sold','Entry','Exit','Qty','Reason','Profit','Return'],[...m.closed].reverse().map(t=>[t.symbol,t.entry_date,t.exit_date,px(t.entry),px(t.exit),t.qty,t.reason,rs(t.pnl),pc(100*t.pnl/(t.qty*t.entry))]),'None yet.')}
- const v=d.deals,c=document.getElementById('inst');c.replaceChildren()
- if(v){const own=new Set(m?m.open.map(p=>p.symbol):[]),dl=x=>x.delivery==null?'':Math.round(x.delivery)+'%'+(x.delivery_before==null?'':` (was ${Math.round(x.delivery_before)}%)`)
-  c.append($('p',`Stocks${v.broker_list?' on your broker\'s MTF list':''} that well-known institutions bought, after taking off their sales, in NSE's bulk and block deals from ${v.first} to ${v.last}. Information only: this is not a buy signal, and the paper tests don't use it.`,'sub'))
-  table(c,'Net buying, strongest first',['Stock','Latest deal','Net bought (Rs crore)','Compared with a normal day','Price since the deal','Delivery','Buyers'],v.items.map(x=>[(x.strong?'★ ':'')+x.symbol+(own.has(x.symbol)?' (in paper test)':''),x.date,x.net_cr.toLocaleString('en-IN'),x.times<.1?'under 0.1×':x.times+'×',x.since==null?'':pc(x.since),dl(x),x.buyers.slice(0,3).join(', ')+(x.buyers.length>3?` and ${x.buyers.length-3} more`:'')]),'None.');c.lastChild.classList.add('deals')
-  c.append($('p','★ means the buying was at least one normal day\'s trading, and either buyers from different groups took part or delivery rose by 10 points or more. Delivery is the share of trades kept rather than sold the same day, leaving out days with bulk or block deals; "was" is the 20 trading days before.','sub'))}
- else c.append($('p','Not checked yet. The next update fills this in.','empty'))
- const q=d.momentum;if(!q.date){b.append($('p','The first picks will be recorded in early January 2027.','empty'));return}
- const z=q.latest;tiles(b,[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]])
- b.append($('h3',`Current picks (chosen ${q.date})`),$('p',q.picks.join(', ')))}
-let old='';async function load(){try{const t=await(await fetch('data.json')).text();if(t!==old){old=t;draw(JSON.parse(t))}}catch(e){document.getElementById('asof').textContent='Could not load the results. On your computer, start the dashboard again.';old=''}}
-load();setInterval(load,60000);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>old&&draw(JSON.parse(old)),150)})
+
+function overview(d){
+ const v=id('v-overview'),m=d.mtf;v.replaceChildren()
+ if(!m){v.append(empty('No results yet','Run the paper command first.'));return}
+ const g=100*(m.equity/m.capital-1),nf=100*(m.nifty.at(-1)/m.capital-1),f=figures(m),gap=g-nf
+ v.append(head('MTF breakout',`Prices up to ${day(m.as_of)}`))
+ const key=c=>{const i=$('i','key');i.style.background=`var(${c})`;return i}
+ const plot=$('div','plot'),tb=$('table','',$('thead','',$('tr','',...['Date','MTF breakout','Nifty 50 ETF'].map(x=>$('th','',x)))),$('tbody','',...m.dates.map((x,i)=>$('tr','',$('td','',day(x)),$('td','',rs(m.mtf[i])),$('td','',rs(m.nifty[i]))))))
+ v.append($('div','panel perf',
+  $('div','',$('p','muted','Paper value'),$('p','value',rs(m.equity)),
+   $('dl','vs',$('dt','',key('--s1'),'After costs'),$('dd',tone(g),pc(g)),$('dt','',key('--s2'),'Nifty 50 ETF'),$('dd',tone(nf),pc(nf))),
+   $('p','lead',`${Math.abs(gap).toFixed(2)} points ${gap>=0?'ahead of':'behind'} the Nifty 50 ETF since ${day(m.start)}, from ${rs(m.capital)}.`)),
+  plot,$('details','astable',$('summary','','Show the chart as a table'),tb)))
+ const left=$('div','',$('h3','','Money in stocks')),right=$('div','',$('h3','','Worth a look'))
+ const split=$('div','split');split.setAttribute('role','img');split.setAttribute('aria-label',`${Math.round(100*f.share)}% your own money, ${Math.round(100*(1-f.share))}% borrowed`)
+ if(f.inv){[[f.share,'var(--ink)'],[1-f.share,'var(--ink2)']].forEach(([w,c])=>{if(w>0){const i=swatch(c);i.style.flex=w;split.append(i)}})}
+ const row=(c,a,b)=>$('div','',$('dt','',c?swatch(c):null,a),$('dd','',b)),pct=x=>f.inv?` (${Math.round(100*x)}%)`:''
+ left.append($('div','panel money',f.inv?split:null,$('dl','',row('var(--ink)','Your own money'+pct(f.share),rs(f.own)),row('var(--ink2)','Borrowed (MTF)'+pct(1-f.share),rs(m.borrowed)),row('','In stocks, at last close',rs(f.inv)),row('','Cash not invested',rs(f.cash))),
+  $('p','sub','Paper value is a little lower than your own money because it takes off the charges for selling everything.')))
+ const look=$('div','panel check'),add=(to,a,b,c)=>look.append(link('#'+to,'',$('span','',a),$('b','',b),$('em','',c||'')))
+ add('trades','Paper buys at the next open',m.pending.length?m.pending.map(p=>p.symbol).join(', '):'None',m.new_entries_on?'':'New entries off')
+ if(m.open.length){const s=[...m.open].sort((a,b)=>a.stop/a.last<b.stop/b.last?1:-1)[0],t=[...m.open].sort((a,b)=>a.target/a.last-b.target/b.last)[0]
+  add('trades','Closest to its stop',s.symbol,`${(100*(1-s.stop/s.last)).toFixed(1)}% above it`);add('trades','Closest to its target',t.symbol,`${(100*(t.target/t.last-1)).toFixed(1)}% to go`)}
+ if(d.deals){const k=d.deals.items.filter(x=>x.strong);add('institutions','Strong institutional buying',k.length?k.slice(0,3).map(x=>x.symbol).join(', '):'None',k.length>3?`${k.length-3} more`:'')}
+ if(d.news&&d.news.items.length){const x=d.news.items[0];add('news','Latest announcement',`${x.symbol}: ${x.subject}`,day(x.time,false))}
+ right.append(look);v.append($('div','two',left,right))
+ v.append($('h3','','Before you trust these numbers'),$('p','sub','The breakout rules lost 9.5% a year in the 2006–2026 backtest. A good few weeks here would not change that.'))
+ chart(plot,m)}
+
+function rail(p){
+ const lo=Math.min(p.stop,p.entry,p.last),hi=Math.max(p.target,p.last),at=x=>100*(x-lo)/(hi-lo||1),r=$('div','rail'),c=p.last>=p.entry?'var(--up)':'var(--down)'
+ const seg=$('i'),en=$('u'),dot=$('b');seg.style.cssText=`left:${at(Math.min(p.entry,p.last))}%;width:${Math.abs(at(p.last)-at(p.entry))}%;background:${c}`;en.style.left=at(p.entry)+'%';dot.style.left=at(p.last)+'%';dot.style.background=c
+ r.append(seg,en,dot);r.setAttribute('role','img');r.setAttribute('aria-label',`Last close ${px(p.last)}, entry ${px(p.entry)}, stop ${px(p.stop)}, target ${px(p.target)}`)
+ return $('div','range',r,$('div','ends',$('span','','Stop '+px(p.stop)),$('span','','Target '+px(p.target))))}
+
+function trades(d){
+ const v=id('v-trades'),m=d.mtf,open=new Set([...v.querySelectorAll('details[open]')].map(e=>e.dataset.k));v.replaceChildren()
+ if(!m){v.append(empty('No results yet','Run the paper command first.'));return}
+ const f=figures(m),wins=m.closed.filter(t=>t.pnl>0).length,tot=m.open.reduce((s,p)=>s+p.pnl,0)
+ v.append(head('Trades',`${m.open.length} open, ${m.closed.length} closed`+(m.closed.length?` (${wins} won)`:'')+`. Prices up to ${day(m.as_of)}`))
+ v.append($('p','sub',(m.broker_list?'Limited to your broker\'s MTF list. ':'Uses the full scan, because no broker MTF list was supplied. ')+(m.new_entries_on?'Market filter: new entries allowed.':'Market filter: new entries off.')))
+ v.append($('h3','','Paper buys at the next open'))
+ if(m.pending.length){const p=$('div','panel');m.pending.forEach(x=>p.append($('div','item',$('b','',x.symbol),$('p','',`Signal close ${px(x.close)}`),$('span','muted when',`Stop near ${px(x.stop)}`))));v.append(p)}else v.append(empty('None'))
+ v.append($('h3','','Open trades'))
+ if(m.open.length){
+  const list=$('div','panel')
+  ;[...m.open].sort((a,b)=>b.last/b.entry-a.last/a.entry).forEach(p=>{const cost=p.qty*p.entry,val=p.qty*p.last,ret=100*p.pnl/cost,e=$('details','trade')
+   e.dataset.k=p.symbol+p.entry_date;e.open=open.has(e.dataset.k)
+   e.append($('summary','',$('div','name',$('b','',p.symbol),$('span','','Bought '+day(p.entry_date,false))),rail(p),$('span','num '+tone(ret),pc(ret)),$('span','pl '+tone(p.pnl),srs(p.pnl)),chev()),
+    pairs('more',[['Profit before exit costs',srs(p.pnl),tone(p.pnl)],['Return on your money',pc(ret/f.share),tone(ret)],['Entry price',px(p.entry)],['Last close',px(p.last)],['Quantity',p.qty.toLocaleString('en-IN')],['Value now',rs(val)],['Your money',rs(val*f.share)],['Borrowed',rs(val*(1-f.share))],['Above the stop',(100*(1-p.stop/p.last)).toFixed(1)+'%'],['To the target',(100*(p.target/p.last-1)).toFixed(1)+'%']]));list.append(e)})
+  v.append(list,$('p','sub foot',`Total profit before exit costs: ${srs(tot)}. On each line, the dot is the last close and the upright mark is your entry price. Open a trade for its details.`))
+  if(m.borrowed>0)v.append($('p','sub foot',`The broker lends against the whole account, not each stock, so the borrowed amount is split across stocks by value: ${Math.round(100*(1-f.share))}% of each is borrowed. Return on your money is the profit divided by your share of the cost, so borrowing makes gains and losses bigger.`))
+ }else v.append(empty('No open trades','A trade appears here the day after a paper buy.'))
+ v.append($('h3','','Closed trades'))
+ if(m.closed.length)v.append(grid(['Stock','Return','Profit','Bought','Sold','Entry','Exit','Quantity','Reason'],[...m.closed].reverse().map(t=>{const r=100*t.pnl/(t.qty*t.entry);return[$('b','',t.symbol),$('b',tone(r),pc(r)),$('span',tone(t.pnl),srs(t.pnl)),day(t.entry_date),day(t.exit_date),px(t.entry),px(t.exit),t.qty.toLocaleString('en-IN'),t.reason]})))
+ else v.append(empty('None yet','A trade moves here when it reaches its stop, its target or another exit rule.'))}
+
+function grid(heads,rows,left=[0],wide=[]){
+ const t=$('table','grid',$('thead','',$('tr','',...heads.map((h,i)=>$('th',left.includes(i)?'l':'',h)))),$('tbody','',...rows.map(r=>$('tr','',...r.map((x,i)=>{const c=$('td',(left.includes(i)?'l':'')+(wide.includes(i)?' wide':''),x);if(i)c.dataset.l=heads[i];return c})))))
+ // The phone layout changes how the table is displayed, so its roles are set explicitly.
+ t.setAttribute('role','table');t.querySelectorAll('thead,tbody').forEach(e=>e.setAttribute('role','rowgroup'));t.querySelectorAll('tr').forEach(e=>e.setAttribute('role','row'));t.querySelectorAll('th').forEach(e=>e.setAttribute('role','columnheader'));t.querySelectorAll('td').forEach(e=>e.setAttribute('role','cell'))
+ return $('div','panel',t)}
+
+function chips(list,now,pick){const c=$('div','chips');list.forEach(([k,label])=>{const b=$('button','',label);b.type='button';b.setAttribute('aria-pressed',k===now);b.onclick=()=>pick(k);c.append(b)});return c}
+const refocus=v=>v.querySelector('.chips [aria-pressed=true]')?.focus()
+
+function institutions(d){
+ const v=id('v-institutions'),x=d.deals;v.replaceChildren()
+ if(!x){v.append(head('Institutional buying'),empty('Not checked yet','The next evening update fills this in.'));return}
+ const own=new Set(d.mtf?d.mtf.open.map(p=>p.symbol):[]),strong=x.items.filter(i=>i.strong),show=strongOnly?strong:x.items,max=Math.max(...x.items.map(i=>i.net_cr),1)
+ v.append(head('Institutional buying',`${day(x.first)} to ${day(x.last)}`),$('p','sub',`Stocks${x.broker_list?' on your broker\'s MTF list':''} that well-known institutions bought, after taking off their sales, in NSE's bulk and block deals. Information only: this is not a buy signal, and the paper tests don't use it.`))
+ v.append(chips([[false,`All (${x.items.length})`],[true,`Strong (${strong.length})`]],strongOnly,k=>{strongOnly=k;institutions(D);refocus(v)}))
+ if(!show.length){v.append(empty(strongOnly?'No strong buying in this period':'No net institutional buying in this period'));return}
+ v.append(grid(['Stock','Net bought (Rs crore)','Against a normal day','Price since the deal','Delivery','Latest deal','Buyers'],show.map(i=>{
+  const bar=$('div','mag');bar.style.width=100*i.net_cr/max+'%'
+  const who=i.buyers.length>2?$('details','buyers',$('summary','',`${i.buyers.slice(0,2).join(', ')} and ${i.buyers.length-2} more`),$('ul','',...i.buyers.slice(2).map(b=>$('li','',b)))):$('div','buyers',i.buyers.join(', '))
+  return[$('div','',$('b','',i.symbol),$('br'),i.strong?$('span','tag on','Strong'):null,own.has(i.symbol)?$('span','tag','In paper test'):null),$('div','',$('b','',i.net_cr.toLocaleString('en-IN')),bar),i.times<.1?'under 0.1×':i.times+'×',i.since==null?'Not known':$('span',tone(i.since),pc(i.since)),i.delivery==null?'Not known':Math.round(i.delivery)+'%'+(i.delivery_before==null?'':` (was ${Math.round(i.delivery_before)}%)`),day(i.date,false),who]}),[0,6],[6]))
+ v.append($('p','sub foot','Strong means the buying was at least one normal day\'s trading, and either buyers from different groups took part or delivery rose by 10 points or more. Delivery is the share of trades kept rather than sold the same day, leaving out days with bulk or block deals; "was" is the 20 trading days before.'))}
+
+function news(d){
+ const v=id('v-news'),x=d.news;v.replaceChildren()
+ if(!x){v.append(head('Company announcements'),empty('Not checked yet','The next evening update fills this in.'));return}
+ const names=[...new Set(x.items.map(i=>i.symbol))].sort();if(!names.includes(newsFor))newsFor=''
+ v.append(head('Company announcements',`Checked ${day(x.checked)}, ${x.checked.slice(11)}`),$('p','sub',`Filed with NSE in the last ${x.days} days by the companies in your open trades.`))
+ if(!x.items.length){const e=empty('No announcements in this period');e.style.marginTop='16px';v.append(e);return}
+ v.append(chips([['','All'],...names.map(n=>[n,n])],newsFor,k=>{newsFor=k;news(D);refocus(v)}))
+ const p=$('div','panel');x.items.filter(i=>!newsFor||i.symbol===newsFor).forEach(i=>{const t=$('p','',$('b','',i.subject),$('span','txt',i.text));if(i.url){const a=link(i.url,'','Open the filing');a.target='_blank';a.rel='noreferrer';t.append(a)}
+  p.append($('div','item',$('b','',i.symbol),t,$('span','muted when',`${day(i.time,false)}, ${i.time.slice(11)}`)))});v.append(p)}
+
+function momentum(d){
+ const v=id('v-momentum'),q=d.momentum,z=q.latest;v.replaceChildren()
+ v.append(head('Momentum 30',q.date?`Picks chosen ${day(q.date)}`:''))
+ if(!q.date){v.append(empty('Starts in early January 2027','The first 30 picks will be recorded then. Their results will be compared here with all 200 stocks and the Nifty 50 ETF.'));return}
+ if(z){const f=pairs('panel figs',[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]]);v.append(f)}
+ v.append($('h3','','Current picks'),$('ul','panel picks',...q.picks.map(s=>$('li','',s))))}
+
+function route(){
+ const now=['overview','trades','institutions','news','momentum'].find(k=>'#'+k===location.hash)||'overview'
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+now)
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+now?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ if(now==='overview'&&D&&D.mtf)chart(document.querySelector('.plot'),D.mtf)}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)})
+
+function say(text,retry){const e=id('msg');e.hidden=!text;if(!text)return;e.replaceChildren($('div','',text));if(retry){const b=$('button','btn','Try again');b.type='button';b.onclick=load;e.append(b)}}
+let old=''
+async function load(){
+ try{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0
+  const t=await r.text()
+  if(t!==old){D=JSON.parse(t);overview(D);trades(D);institutions(D);news(D);momentum(D);old=t;route()}
+  const age=D.mtf?(Date.now()-new Date(D.mtf.as_of+'T18:00:00+05:30'))/864e5:0
+  say(age>4.5?`These results are ${Math.floor(age)} days old. An evening update may have been missed.`:'')
+ }catch(e){old='';say('Could not load the results. Check your connection. On your computer, the dashboard may need starting again.',true)}}
+route();load();setInterval(load,60000)
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(D&&D.mtf&&!id('v-overview').hidden)chart(document.querySelector('.plot'),D.mtf)},150)})
 </script></body></html>
