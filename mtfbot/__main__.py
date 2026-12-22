@@ -173,6 +173,21 @@ def cmd_paper(args, cfg, panel, mask):
     eq.round(2).to_csv(os.path.join(args.out, "paper_momentum_equity.csv"), index_label="date")
 
 
+def _wait_for_network(seconds=300):
+    """After waking from sleep, Wi-Fi can take a minute or two to reconnect."""
+    import socket
+    import time
+    end = time.time() + seconds
+    while True:
+        try:
+            socket.create_connection(("www.nseindia.com", 443), timeout=10).close()
+            return
+        except OSError:
+            if time.time() > end:
+                raise
+            time.sleep(10)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="mtfbot")
     ap.add_argument("command", choices=["fetch", "backtest", "scan", "sensitivity", "paper", "dashboard"])
@@ -195,6 +210,8 @@ def main(argv=None):
     if sys.platform == "win32":  # stop Windows sleeping until this command ends
         import ctypes
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+    if args.command == "fetch":
+        _wait_for_network()
     if args.command == "paper":
         args.source = "bhavcopy"
     cfg = Config.load(args.config)
