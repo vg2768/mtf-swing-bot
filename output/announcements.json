@@ -1,7 +1,14 @@
 {
- "checked": "2026-12-19 22:42",
+ "checked": "2026-12-22 07:52",
  "days": 14,
  "items": [
+  {
+   "symbol": "AETHER",
+   "time": "2026-12-21 12:04",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Further to our earlier intimation, having the reference no.: AIL/SE/54/2026-27, dated December 17, 2026, for various investor meetings, we herewith inform that a meeting mentioned in the enclosed Annexure has been cancelled.",
+   "url": "https://nsearchives.nseindia.in/corporate/AETHER_21122026120338_54.pdf"
+  },
   {
    "symbol": "APLLTD",
    "time": "2026-12-19 19:46",
@@ -22,6 +29,27 @@
    "subject": "Copy of Newspaper Publication",
    "text": "Alembic Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
    "url": "https://nsearchives.nseindia.in/corporate/APLLTD_17122026144259_APL-SE-Notice-Transfer_of_Shares_to_IEPF-17-12-2026_S.pdf"
+  },
+  {
+   "symbol": "SHREEJISPG",
+   "time": "2026-12-17 14:08",
+   "subject": "Amendment to AOA/MOA",
+   "text": "Shreeji Shipping Global Limited has informed the Exchange regarding the Amendment to AOA/MOA of the company.",
+   "url": "https://nsearchives.nseindia.in/corporate/SHREEJI_17122026140836_SCRUTINISER_REPORT_VOTING_RESULTS.pdf"
+  },
+  {
+   "symbol": "SHREEJISPG",
+   "time": "2026-12-17 14:07",
+   "subject": "Shareholders meeting",
+   "text": "Shreeji Shipping Global Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results.",
+   "url": "https://nsearchives.nseindia.in/corporate/SHREEJI_17122026140653_SCRUTINISER_REPORT_VOTING_RESULTS.pdf"
+  },
+  {
+   "symbol": "AETHER",
+   "time": "2026-12-17 09:45",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Aether Industries Limited has informed the Exchange about Schedule of meet",
+   "url": "https://nsearchives.nseindia.in/corporate/AETHER_17122026094550_54.pdf"
   },
   {
    "symbol": "GLENMARK",
@@ -45,25 +73,18 @@
    "url": "https://nsearchives.nseindia.in/corporate/GLENMARK_13122026040300_SEPressRelease13122026.pdf"
   },
   {
+   "symbol": "AETHER",
+   "time": "2026-12-10 11:56",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Aether Industries Limited has informed the Exchange about Schedule of meet",
+   "url": "https://nsearchives.nseindia.in/corporate/AETHER_10122026115542_53.pdf"
+  },
+  {
    "symbol": "APLLTD",
    "time": "2026-12-08 14:37",
    "subject": "Copy of Newspaper Publication",
    "text": "Alembic Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
    "url": "https://nsearchives.nseindia.in/corporate/APLLTD_08122026143747_APL-SE-Publication-Special_Window-8-12-2026_signed.pdf"
-  },
-  {
-   "symbol": "GLENMARK",
-   "time": "2026-12-07 08:38",
-   "subject": "Press Release",
-   "text": "Glenmark Pharmaceuticals Limited has informed the Exchange regarding a press release dated December 07, 2026, titled \"Glenmark Pharmaceuticals Inc., USA Launches Sucralfate Oral Suspension, 1 g/10 mL\".",
-   "url": "https://nsearchives.nseindia.in/corporate/GLENMARK_07122026083836_SEPressRelease07122026.pdf"
-  },
-  {
-   "symbol": "GLENMARK",
-   "time": "2026-12-05 19:05",
-   "subject": "Updates",
-   "text": "Glenmark Pharmaceuticals Limited has informed the Exchange regarding 'Disclosure under Regulation 30 of the SEBI (Listing Obligations and DisclosuresRequirements) Regulations, 2015, ( SEBI LODR ) - Settlement Agreement'.",
-   "url": "https://nsearchives.nseindia.in/corporate/GLENMARK_05122026190410_SEIntimationReg30.pdf"
   }
  ]
 }
