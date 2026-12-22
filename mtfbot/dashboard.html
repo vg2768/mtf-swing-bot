@@ -50,13 +50,18 @@ function draw(d){const m=d.mtf,a=document.getElementById('mtf'),b=document.getEl
  document.getElementById('asof').textContent=m?`Prices up to ${m.as_of}. The page checks for new results every minute.`:'No results yet. Run the paper command first.'
  if(m){const g=(m.equity/m.capital-1)*100,nf=(m.nifty.at(-1)/m.capital-1)*100,wins=m.closed.filter(t=>t.pnl>0).length
   a.append($('p',`Started ${m.start} with ${rs(m.capital)}. `+(m.broker_list?'Limited to your broker\'s MTF list.':'Uses the full scan, because no broker MTF list was supplied.')+(m.new_entries_on?' Market filter: new entries allowed.':' Market filter: new entries off.'),'sub'))
-  tiles(a,[['Paper value',rs(m.equity)],['Return after costs',pc(g)],['Nifty 50 ETF',pc(nf)],['Open trades',m.open.length],['Closed trades (won)',`${m.closed.length} (${wins})`],['Borrowed',rs(m.borrowed)]])
+  tiles(a,[['Paper value',rs(m.equity)],['Return after costs',pc(g)],['Nifty 50 ETF',pc(nf)],['Open trades',m.open.length],['Closed trades (won)',`${m.closed.length} (${wins})`]])
+  const inv=m.open.reduce((s,p)=>s+p.qty*p.last,0),own=inv-m.borrowed
+  a.append($('h3','Money in stocks'));tiles(a,[['In stocks, at last close',rs(inv)],['Your own money',rs(own)],['Borrowed (MTF)',rs(m.borrowed)],['Cash not invested',rs(Math.max(m.equity-own,0))]])
+  a.append($('p','Paper value is a little lower than your own money because it takes off the charges for selling everything.','sub'))
   chart(a,m)
   table(a,'Paper buys at the next open',['Stock','Signal close','Approx. stop'],m.pending.map(p=>[p.symbol,px(p.close),px(p.stop)]),'None.')
-  table(a,'Open trades',['Stock','Bought','Entry','Qty','Last close','Stop','Target','Profit before exit costs'],m.open.map(p=>[p.symbol,p.entry_date,px(p.entry),p.qty,px(p.last),px(p.stop),px(p.target),rs(p.pnl)]),'None yet.')
+  const sh=inv?own/inv:1
+  table(a,'Open trades',['Stock','Bought','Entry','Qty','Last close','Value','Your money','Borrowed','Stop','Target','Profit before exit costs','Return','Return on your money'],m.open.map(p=>[p.symbol,p.entry_date,px(p.entry),p.qty,px(p.last),rs(p.qty*p.last),rs(p.qty*p.last*sh),rs(p.qty*p.last*(1-sh)),px(p.stop),px(p.target),rs(p.pnl),pc(100*p.pnl/(p.qty*p.entry)),pc(100*p.pnl/(p.qty*p.entry*sh))]),'None yet.')
+  if(m.borrowed>0)a.append($('p',`The broker lends against the whole account, not each stock, so the borrowed amount is split across stocks by value: ${Math.round(100*(1-sh))}% of each is borrowed. Return on your money is the profit divided by your share of the cost, so borrowing makes gains and losses bigger.`,'sub'))
   const nw=d.news,ln=x=>{if(!x.url)return'';const e=$('a','Open');e.href=x.url;e.target='_blank';e.rel='noreferrer';return e}
   table(a,'Company announcements for open trades'+(nw?` (last ${nw.days} days, checked ${nw.checked})`:''),['Stock','Time','Announcement','File'],nw?nw.items.map(x=>[x.symbol,x.time,x.subject+': '+x.text,ln(x)]):[],nw?'None.':'Not checked yet.');a.lastChild.classList.add('news')
-  table(a,'Closed trades',['Stock','Bought','Sold','Entry','Exit','Qty','Reason','Profit'],[...m.closed].reverse().map(t=>[t.symbol,t.entry_date,t.exit_date,px(t.entry),px(t.exit),t.qty,t.reason,rs(t.pnl)]),'None yet.')}
+  table(a,'Closed trades',['Stock','Bought','Sold','Entry','Exit','Qty','Reason','Profit','Return'],[...m.closed].reverse().map(t=>[t.symbol,t.entry_date,t.exit_date,px(t.entry),px(t.exit),t.qty,t.reason,rs(t.pnl),pc(100*t.pnl/(t.qty*t.entry))]),'None yet.')}
  const q=d.momentum;if(!q.date){b.append($('p','The first picks will be recorded in early January 2027.','empty'));return}
  const z=q.latest;tiles(b,[['Momentum 30, after costs',rs(+z.momentum30)],['All 200 stocks',rs(+z.all200)],['Nifty 50 ETF',rs(+z.nifty_etf)]])
  b.append($('h3',`Current picks (chosen ${q.date})`),$('p',q.picks.join(', ')))}
