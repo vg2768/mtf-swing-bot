@@ -67,7 +67,8 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 
 .sector summary{grid-template-columns:230px 1fr 80px 20px}.lane{position:relative;height:18px}.lane i{position:absolute;top:4px;height:10px;border-radius:2px;min-width:2px}.lane u{position:absolute;top:0;width:2px;height:18px;margin-left:-1px;background:var(--ink)}
 .scale{display:grid;grid-template-columns:230px 1fr 80px 20px;gap:20px;padding:12px 20px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}.scale div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;grid-column:2}.scale span:last-child{text-align:right}.scale b{color:var(--ink);font-weight:600}
-.trade .plot{margin:0 20px 16px}.when2{color:var(--ink2);font-size:13px}
+.trade .plot{margin:0 20px 16px}.note{padding:0 20px 20px;border-top:1px solid var(--line);margin-top:4px}.note h4{margin:16px 0 6px;font-size:15px;font-weight:650}.note p{max-width:75ch;margin-bottom:8px}.note table{border-collapse:collapse;width:100%;max-width:460px;margin:12px 0}.note th,.note td{text-align:right;padding:6px 0 6px 12px;border-top:1px solid var(--line);font-weight:400}.note th{color:var(--ink2);font-size:13px;border-top:0}.note th:first-child,.note td:first-child{text-align:left;padding-left:0}
+.when2{color:var(--ink2);font-size:13px}
 .stocks{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 28px;padding:0 20px 18px}.stocks li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.stocks .tag{margin:0;order:3}
 .short{display:none}
 
@@ -84,7 +85,7 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
  nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surf);border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
  nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:5px 0 3px;font-size:11px;letter-spacing:-.02em;min-width:0}nav a[aria-current]{color:var(--acc);border-color:var(--acc) transparent transparent}
  .long{display:none}.short{display:inline}
- .scale{display:block;padding:12px 16px}.trade .plot{margin:0 16px 14px}
+ .scale{display:block;padding:12px 16px}.trade .plot{margin:0 16px 14px}.note{padding:0 16px 16px}
  .sector summary{grid-template-columns:1fr auto 20px}.sector .lane{grid-column:1/-1;grid-row:2}.stocks{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:0 20px;padding:0 16px 16px;font-size:13px}
  nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
@@ -233,6 +234,23 @@ function rail(p){
  r.append(seg,en,dot);r.setAttribute('role','img');r.setAttribute('aria-label',`Last close ${px(p.last)}, entry ${px(p.entry)}, stop ${px(p.stop)}, target ${px(p.target)}`)
  return $('div','range',r,$('div','ends',$('span','','Stop '+px(p.stop)),$('span','','Target '+px(p.target))))}
 
+// Every sentence states a figure from NSE's data; none is a view on the stock.
+function note(x){
+ if(!x)return null
+ const e=$('div','note',$('h4','',x.company)),cr=n=>(n<0?'−':'')+'Rs '+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:n%1&&Math.abs(n)<100?1:0})+' crore'
+ if(x.about){const a=link(x.about.url,'','Wikipedia');a.target='_blank';a.rel='noreferrer';e.append($('p','',x.about.text+' (From ',a,')'))}
+ e.append($('p','',`NSE lists its business as ${x.industry}. The whole company is valued at ${cr(x.mcap_cr)}.`))
+ const q=x.quarters,l=q.at(-1),ago=l&&q.find(y=>y.end===(+l.end.slice(0,4)-1)+l.end.slice(4)),mon=s=>`${MON[+s.slice(5,7)-1]} ${s.slice(0,4)}`
+ if(l){let t=`In the quarter to ${mon(l.end)}, it made ${l.profit<0?'a loss':'a profit'} of ${cr(Math.abs(l.profit))} on total income of ${cr(l.income)}.`
+  const by=(a,b)=>{const r=100*(a/b-1);return Math.abs(r)<.5?'was about the same':`${r>0?'rose':'fell'} ${Math.abs(r).toFixed(0)}%`}
+  if(ago&&ago.income>0)t+=` Compared with the same quarter a year earlier, income ${by(l.income,ago.income)} and `+(ago.profit>0&&l.profit>0?`profit ${by(l.profit,ago.profit)}.`:`the result went from ${ago.profit<0?'a loss':'a profit'} of ${cr(Math.abs(ago.profit))}.`)
+  e.append($('p','',t))}
+ if(x.pe>0)e.append($('p','',`The share price is ${x.pe.toFixed(0)} times the past year's profit per share (P/E)`+(x.group&&x.group.pe>0?`; for the ${x.group.name.replace('NIFTY','Nifty').replace(/ [A-Z]{4,}/g,s=>' '+s[1]+s.slice(2).toLowerCase())} index it is ${x.group.pe.toFixed(0)}.`:'.')))
+ e.append($('p','',`Over the past year the price has been between ${px(x.low)} and ${px(x.high)}.`))
+ if(q.length)e.append($('table','',$('thead','',$('tr','',...['Quarter to','Total income','Profit'].map(h=>$('th','',h)))),$('tbody','',...[...q].reverse().map(y=>$('tr','',$('td','',mon(y.end)),$('td','',cr(y.income)),$('td',y.profit<0?'down':'',cr(y.profit)))))))
+ e.append($('p','sub',`${x.kind==='Consolidated'?'Results include its subsidiaries. ':''}From company filings and NSE, checked ${day(x.checked)}. Information only, not a view on the stock.`))
+ return e}
+
 function trades(d){
  const v=id('v-trades'),m=d.mtf,open=new Set([...v.querySelectorAll('details[open]')].map(e=>e.dataset.k));v.replaceChildren()
  if(!m){v.append(empty('No results yet','Run the paper command first.'));return}
@@ -248,8 +266,8 @@ function trades(d){
    e.dataset.k=p.symbol+p.entry_date;e.open=open.has(e.dataset.k)
    e.append($('summary','',$('div','name',$('b','',p.symbol),$('span','','Bought '+day(p.entry_date,false))),rail(p),$('span','num '+tone(ret),pc(ret)),$('span','pl '+tone(p.pnl),srs(p.pnl)),chev()),
     priceChart(e,(d.charts||{})[p.symbol],p.entry_date,null,()=>[['Target',p.target,'var(--up)','5 4'],...(p.stop===p.entry?[['Entry, stop',p.entry,'var(--down)','5 4']]:[['Entry',p.entry,'var(--ink2)'],['Stop',p.stop,'var(--down)','5 4']])],[[p.entry_date,'Bought',1]])||'',
-    pairs('more',[['Profit before exit costs',srs(p.pnl),tone(p.pnl)],['Return on your money',pc(ret/f.share),tone(ret)],['Entry price',px(p.entry)],['Last close',px(p.last)],['Quantity',p.qty.toLocaleString('en-IN')],['Value now',rs(val)],['Your money',rs(val*f.share)],['Borrowed',rs(val*(1-f.share))],['Above the stop',(100*(1-p.stop/p.last)).toFixed(1)+'%'],['To the target',(100*(p.target/p.last-1)).toFixed(1)+'%']]));list.append(e)})
-  v.append(list,$('p','sub foot',`Total profit before exit costs: ${srs(tot)}. On each line, the dot is the last close and the upright mark is your entry price. Open a trade for its price chart and details. On the chart, a hollow candle is a day the price rose, a solid one is a day it fell, and the arrow is the day of the paper buy. The stop is today\'s; it can move up over time.`))
+    pairs('more',[['Profit before exit costs',srs(p.pnl),tone(p.pnl)],['Return on your money',pc(ret/f.share),tone(ret)],['Entry price',px(p.entry)],['Last close',px(p.last)],['Quantity',p.qty.toLocaleString('en-IN')],['Value now',rs(val)],['Your money',rs(val*f.share)],['Borrowed',rs(val*(1-f.share))],['Above the stop',(100*(1-p.stop/p.last)).toFixed(1)+'%'],['To the target',(100*(p.target/p.last-1)).toFixed(1)+'%']]),note((d.notes||{})[p.symbol])||'');list.append(e)})
+  v.append(list,$('p','sub foot',`Total profit before exit costs: ${srs(tot)}. On each line, the dot is the last close and the upright mark is your entry price. Open a trade for its price chart, details and a note on the company. On the chart, a hollow candle is a day the price rose, a solid one is a day it fell, and the arrow is the day of the paper buy. The stop is today\'s; it can move up over time.`))
   if(m.borrowed>0)v.append($('p','sub foot',`The broker lends against the whole account, not each stock, so the borrowed amount is split across stocks by value: ${Math.round(100*(1-f.share))}% of each is borrowed. Return on your money is the profit divided by your share of the cost, so borrowing makes gains and losses bigger.`))
  }else v.append(empty('No open trades','A trade appears here the day after a paper buy.'))
  v.append($('h3','','Closed trades'))

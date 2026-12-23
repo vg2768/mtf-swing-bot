@@ -15,36 +15,21 @@ def _rows(path):
         return list(csv.DictReader(f))
 
 
+def _json(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def _state(out_dir):
-    path = os.path.join(out_dir, "paper_mtf.json")
-    mtf = None
-    if os.path.exists(path):
-        with open(path) as f:
-            mtf = json.load(f)
-    path = os.path.join(out_dir, "announcements.json")
-    news = None
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            news = json.load(f)
-    path = os.path.join(out_dir, "deals.json")
-    deals = None
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            deals = json.load(f)
-    path = os.path.join(out_dir, "sectors.json")
-    sectors = None
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            sectors = json.load(f)
-    path = os.path.join(out_dir, "charts.json")
-    charts = None
-    if os.path.exists(path):
-        with open(path) as f:
-            charts = json.load(f)
+    saved = {key: _json(os.path.join(out_dir, name + ".json")) for key, name in (
+        ("mtf", "paper_mtf"), ("news", "announcements"), ("deals", "deals"), ("sectors", "sectors"),
+        ("charts", "charts"), ("notes", "notes"))}
     picks = _rows(os.path.join(out_dir, "paper_momentum_picks.csv"))
     last = max((p["signal_date"] for p in picks), default=None)
     equity = _rows(os.path.join(out_dir, "paper_momentum_equity.csv"))
-    return {"mtf": mtf, "news": news, "deals": deals, "sectors": sectors, "charts": charts, "momentum": {
+    return {**saved, "momentum": {
         "date": last, "latest": equity[-1] if equity else None,
         "picks": [p["symbol"] for p in picks
                   if p["signal_date"] == last and p["group"] == "momentum30"]}}

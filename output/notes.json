@@ -1,0 +1,215 @@
+{
+ "GLENMARK": {
+  "company": "Glenmark Pharmaceuticals Limited",
+  "industry": "Pharmaceuticals",
+  "about": {
+   "text": "Glenmark Pharmaceuticals Limited is an Indian pharmaceutical company with its headquarters in Mumbai. It was founded 1977 by Gracias Saldanha as a generic drug and active pharmaceutical ingredient manufacturer, and its shares are listed on the Bombay Stock Exchange and the National Stock Exchange of India.",
+   "url": "https://en.wikipedia.org/wiki/Glenmark_Pharmaceuticals"
+  },
+  "kind": "Consolidated",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "income": 6247.5,
+    "profit": 610.4
+   },
+   {
+    "end": "2025-12-31",
+    "income": 3945.1,
+    "profit": 403.2
+   },
+   {
+    "end": "2026-03-31",
+    "income": 3959.7,
+    "profit": 301.3
+   },
+   {
+    "end": "2026-06-30",
+    "income": 4084.2,
+    "profit": 482.8
+   },
+   {
+    "end": "2026-09-30",
+    "income": 4249.9,
+    "profit": 263.8
+   }
+  ],
+  "mcap_cr": 93391,
+  "pe": 63.98,
+  "group": {
+   "name": "NIFTY PHARMA",
+   "pe": 42.85
+  },
+  "high": 3355.2,
+  "low": 1842,
+  "checked": "2026-12-23"
+ },
+ "THELEELA": {
+  "company": "Leela Palaces Hotels & Resorts Limited",
+  "industry": "Hotels & Resorts",
+  "about": {
+   "text": "The Leela Palaces, Hotels and Resorts is an Indian luxury hotel chain founded in 1986 by C. P. Krishnan Nair and currently owned by Brookfield Asset Management.",
+   "url": "https://en.wikipedia.org/wiki/The_Leela"
+  },
+  "kind": "Consolidated",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "income": 333.4,
+    "profit": 74.7
+   },
+   {
+    "end": "2025-12-31",
+    "income": 470.9,
+    "profit": 147.9
+   },
+   {
+    "end": "2026-03-31",
+    "income": 492.1,
+    "profit": 171.7
+   },
+   {
+    "end": "2026-06-30",
+    "income": 360.5,
+    "profit": 48.8
+   },
+   {
+    "end": "2026-09-30",
+    "income": 418.0,
+    "profit": 94.6
+   }
+  ],
+  "mcap_cr": 26187,
+  "pe": 56.77,
+  "group": null,
+  "high": 805,
+  "low": 385.1,
+  "checked": "2026-12-23"
+ },
+ "APLLTD": {
+  "company": "Alembic Pharmaceuticals Limited",
+  "industry": "Pharmaceuticals",
+  "about": {
+   "text": "Alembic Pharmaceuticals is an Indian multinational pharmaceutical company headquartered in Vadodara, Gujarat. The company manufactures and markets pharmaceutical products, including active pharmaceutical ingredients (APIs) and formulations, and has a presence in the macrolide anti-infective drug segment.",
+   "url": "https://en.wikipedia.org/wiki/Alembic_Pharmaceuticals"
+  },
+  "kind": "Consolidated",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "income": 1917.1,
+    "profit": 183.7
+   },
+   {
+    "end": "2025-12-31",
+    "income": 1891.8,
+    "profit": 131.9
+   },
+   {
+    "end": "2026-03-31",
+    "income": 1873.2,
+    "profit": 201.5
+   },
+   {
+    "end": "2026-06-30",
+    "income": 2164.7,
+    "profit": 172.4
+   },
+   {
+    "end": "2026-09-30",
+    "income": 2618.6,
+    "profit": 333.9
+   }
+  ],
+  "mcap_cr": 23090,
+  "pe": 27.59,
+  "group": {
+   "name": "NIFTY PHARMA",
+   "pe": 25.95
+  },
+  "high": 1188.9,
+  "low": 635.8,
+  "checked": "2026-12-23"
+ },
+ "ANANDRATHI": {
+  "company": "Anand Rathi Wealth Limited",
+  "industry": "Financial Products Distributor",
+  "about": null,
+  "kind": "Consolidated",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "income": 307.2,
+    "profit": 99.9
+   },
+   {
+    "end": "2025-12-31",
+    "income": 305.7,
+    "profit": 100.2
+   },
+   {
+    "end": "2026-03-31",
+    "income": 356.2,
+    "profit": 103.4
+   },
+   {
+    "end": "2026-06-30",
+    "income": 432.3,
+    "profit": 163.0
+   },
+   {
+    "end": "2026-09-30",
+    "income": 356.6,
+    "profit": 89.3
+   }
+  ],
+  "mcap_cr": 41263,
+  "pe": 91.42,
+  "group": null,
+  "high": 2583.9,
+  "low": 1353.85,
+  "checked": "2026-12-23"
+ },
+ "AETHER": {
+  "company": "Aether Industries Limited",
+  "industry": "Specialty Chemicals",
+  "about": {
+   "text": "Aether Industries Limited is an Indian chemical manufacturing company based in Surat, Gujarat. The company specializes in producing advanced intermediates and specialty chemicals for various industries, including pharmaceuticals, agrochemicals, material sciences, and oil and gas.",
+   "url": "https://en.wikipedia.org/wiki/Aether_Industries"
+  },
+  "kind": "Consolidated",
+  "quarters": [
+   {
+    "end": "2025-09-30",
+    "income": 283.8,
+    "profit": 54.0
+   },
+   {
+    "end": "2025-12-31",
+    "income": 317.2,
+    "profit": 64.5
+   },
+   {
+    "end": "2026-03-31",
+    "income": 316.3,
+    "profit": 54.0
+   },
+   {
+    "end": "2026-06-30",
+    "income": 334.2,
+    "profit": 62.7
+   },
+   {
+    "end": "2026-09-30",
+    "income": 352.3,
+    "profit": 68.0
+   }
+  ],
+  "mcap_cr": 26398,
+  "pe": 108.16,
+  "group": null,
+  "high": 2105,
+  "low": 829,
+  "checked": "2026-12-23"
+ }
+}

@@ -115,6 +115,7 @@ python -m mtfbot dashboard
 The dashboard is at http://localhost:8765 while its window stays open. The start date and stock list
 are fixed in `output/paper_mtf_settings.json` by the first run; `--mtf-list` only counts on that run.
 Its Sectors tab shows how the typical stock in each NSE sector moved against the Nifty 50 ETF; no rule uses it.
+Open a trade for its price chart and a company note (NSE filings and Wikipedia); no rule uses those either.
 
 Offline self-test with made-up prices (checks the machinery, says nothing about returns):
 
