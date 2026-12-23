@@ -168,6 +168,9 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
             tot_interest += interest
         mv = sum(p.qty * p.last_close for p in positions.values() if not np.isnan(p.last_close))
         equity = cash + mv
+        exit_cost = sum(p.qty * p.last_close * cfg.slippage_pct
+                        + sell_charges(p.qty * p.last_close * (1 - cfg.slippage_pct), cfg)
+                        for p in positions.values() if not np.isnan(p.last_close))
         gross_now = mv
 
         # ---- 6. guardrails
@@ -192,7 +195,7 @@ def run(panel, cfg, mtf_mask=None, start=None, end=None, ind=None, verbose=False
 
         rows.append({"date": d, "equity": equity, "cash": cash, "gross": gross_now,
                      "positions": len(positions), "borrowed": max(-cash, 0.0),
-                     "halt": halt_reason})
+                     "halt": halt_reason, "exit_cost": exit_cost})
 
         # ---- new signals for tomorrow
         if not blocked and len(positions) < cfg.max_positions:

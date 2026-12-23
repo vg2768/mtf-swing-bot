@@ -31,13 +31,16 @@ def update(panel, cfg, out_dir, list_path=None):
     ind = strategy.compute(panel, cfg, mask)
     r = backtest.run(panel, cfg, mask, start=s["start"], ind=ind)
     closed = r.trades[r.trades["reason"] != "end"] if len(r.trades) else r.trades
+    # the engine takes selling costs off the last day only; the chart needs them off every day
+    value = r.equity - r.daily["exit_cost"]
+    value.iloc[-1] = r.equity.iloc[-1]
     nifty = c[NIFTY].ffill()[s["start"]:]
     res = {
         "start": s["start"], "as_of": str(c.index[-1].date()), "capital": s["capital"],
         "broker_list": bool(s["symbols"]), "new_entries_on": bool(ind["regime_ok"].iloc[-1]),
         "equity": round(r.equity.iloc[-1], 2), "borrowed": round(r.daily["borrowed"].iloc[-1], 2),
         "dates": [str(d.date()) for d in r.equity.index],
-        "mtf": [round(x, 2) for x in r.equity],
+        "mtf": [round(x, 2) for x in value],
         "nifty": [round(x, 2) for x in nifty / nifty.iloc[0] * s["capital"]],
         "open": [{"symbol": p.symbol, "entry_date": str(p.entry_date.date()),
                   "entry": round(p.entry_price, 2), "qty": p.qty, "last": round(p.last_close, 2),
