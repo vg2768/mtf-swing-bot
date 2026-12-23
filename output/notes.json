@@ -34,11 +34,11 @@
     "profit": 263.8
    }
   ],
-  "mcap_cr": 93391,
-  "pe": 63.98,
+  "mcap_cr": 93961,
+  "pe": 64.78,
   "group": {
    "name": "NIFTY PHARMA",
-   "pe": 42.85
+   "pe": 43.38
   },
   "high": 3355.2,
   "low": 1842,
@@ -79,8 +79,8 @@
     "profit": 94.6
    }
   ],
-  "mcap_cr": 26187,
-  "pe": 56.77,
+  "mcap_cr": 25526,
+  "pe": 56.19,
   "group": null,
   "high": 805,
   "low": 385.1,
@@ -121,13 +121,13 @@
     "profit": 333.9
    }
   ],
-  "mcap_cr": 23090,
-  "pe": 27.59,
+  "mcap_cr": 23566,
+  "pe": 27.32,
   "group": {
    "name": "NIFTY PHARMA",
-   "pe": 25.95
+   "pe": 25.69
   },
-  "high": 1188.9,
+  "high": 1201.9,
   "low": 635.8,
   "checked": "2026-12-23"
  },
@@ -163,8 +163,8 @@
     "profit": 89.3
    }
   ],
-  "mcap_cr": 41263,
-  "pe": 91.42,
+  "mcap_cr": 41544,
+  "pe": 90.61,
   "group": null,
   "high": 2583.9,
   "low": 1353.85,
@@ -205,8 +205,8 @@
     "profit": 68.0
    }
   ],
-  "mcap_cr": 26398,
-  "pe": 108.16,
+  "mcap_cr": 26745,
+  "pe": 105.84,
   "group": null,
   "high": 2105,
   "low": 829,

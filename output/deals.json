@@ -1,8 +1,25 @@
 {
- "first": "2026-12-09",
- "last": "2026-12-22",
+ "first": "2026-12-10",
+ "last": "2026-12-23",
  "broker_list": true,
  "items": [
+  {
+   "symbol": "SANSERA",
+   "date": "2026-12-16",
+   "buyers": [
+    "Kotak Mahindra MF",
+    "SBI MF",
+    "HDFC MF",
+    "HDFC Life Insurance",
+    "Nippon India MF"
+   ],
+   "net_cr": 2518.1,
+   "times": 27.4,
+   "since": 1.44,
+   "delivery": 48.2,
+   "delivery_before": 49.4,
+   "strong": true
+  },
   {
    "symbol": "MPHASIS",
    "date": "2026-12-10",
@@ -29,27 +46,10 @@
     "Invesco MF"
    ],
    "net_cr": 4354.6,
-   "times": 27.0,
-   "since": -3.09,
-   "delivery": 56.0,
-   "delivery_before": 46.4,
-   "strong": true
-  },
-  {
-   "symbol": "SANSERA",
-   "date": "2026-12-16",
-   "buyers": [
-    "Kotak Mahindra MF",
-    "SBI MF",
-    "HDFC MF",
-    "HDFC Life Insurance",
-    "Nippon India MF"
-   ],
-   "net_cr": 2518.1,
-   "times": 26.2,
-   "since": -0.99,
-   "delivery": 47.3,
-   "delivery_before": 50.3,
+   "times": 26.9,
+   "since": -4.13,
+   "delivery": 56.7,
+   "delivery_before": 45.8,
    "strong": true
   },
   {
@@ -81,10 +81,27 @@
     "Nippon India Investment Unit Trust - Nippon India Small And Mid-cap Ef"
    ],
    "net_cr": 1586.0,
-   "times": 15.9,
-   "since": 1.9,
-   "delivery": 46.3,
-   "delivery_before": 47.5,
+   "times": 18.2,
+   "since": 3.13,
+   "delivery": 44.6,
+   "delivery_before": 53.8,
+   "strong": true
+  },
+  {
+   "symbol": "RPEL",
+   "date": "2026-12-23",
+   "buyers": [
+    "Tata Aia Life Insurance",
+    "Abu Dhabi Investment Authority - Way",
+    "Ashoka Whiteoak Icav - Ashoka Whiteoak India Opportunities Fund",
+    "Whiteoak Capital MF",
+    "Factory Mutual Insurance"
+   ],
+   "net_cr": 300.0,
+   "times": 13.0,
+   "since": 0.0,
+   "delivery": 50.5,
+   "delivery_before": 45.3,
    "strong": true
   },
   {
@@ -123,9 +140,9 @@
    ],
    "net_cr": 1736.9,
    "times": 2.1,
-   "since": 1.25,
-   "delivery": 49.8,
-   "delivery_before": 53.2,
+   "since": 1.4,
+   "delivery": 50.0,
+   "delivery_before": 53.3,
    "strong": true
   },
   {
@@ -147,32 +164,9 @@
    ],
    "net_cr": 901.5,
    "times": 2.0,
-   "since": -2.37,
-   "delivery": 60.1,
-   "delivery_before": 62.8,
-   "strong": true
-  },
-  {
-   "symbol": "PAYTM",
-   "date": "2026-12-09",
-   "buyers": [
-    "Morgan Stanley Asia Singapore Pte",
-    "Societe Generale",
-    "BNP Paribas Financial Markets",
-    "Goldman Sachs Bank Europe SE",
-    "Edelweiss MF",
-    "Kotak Mahindra MF",
-    "Norges Bank On Account Of The Government Pension Fund Global",
-    "ICICI Prudential MF",
-    "UTI MF",
-    "Canara HSBC Life Insurance",
-    "Aditya Birla Sun Life MF"
-   ],
-   "net_cr": 1722.1,
-   "times": 2.0,
-   "since": -5.01,
-   "delivery": 57.3,
-   "delivery_before": 40.3,
+   "since": -1.76,
+   "delivery": 58.6,
+   "delivery_before": 62.9,
    "strong": true
   },
   {
@@ -183,22 +177,9 @@
    ],
    "net_cr": 60.1,
    "times": 13.6,
-   "since": -1.62,
-   "delivery": 36.1,
-   "delivery_before": 60.5,
-   "strong": false
-  },
-  {
-   "symbol": "BLACKBUCK",
-   "date": "2026-12-09",
-   "buyers": [
-    "SBI MF"
-   ],
-   "net_cr": 136.4,
-   "times": 6.5,
-   "since": 1.29,
-   "delivery": 48.7,
-   "delivery_before": 54.4,
+   "since": -0.33,
+   "delivery": 35.1,
+   "delivery_before": 61.0,
    "strong": false
   },
   {
@@ -209,9 +190,9 @@
    ],
    "net_cr": 710.6,
    "times": 4.0,
-   "since": 0.0,
-   "delivery": 35.2,
-   "delivery_before": 37.0,
+   "since": 0.46,
+   "delivery": 34.6,
+   "delivery_before": 37.2,
    "strong": false
   },
   {
@@ -221,23 +202,10 @@
     "PGIM India Equity Growth Opportunities Fund Series II"
    ],
    "net_cr": 15.9,
-   "times": 1.8,
-   "since": -13.85,
-   "delivery": 27.9,
-   "delivery_before": 24.4,
-   "strong": false
-  },
-  {
-   "symbol": "POONAWALLA",
-   "date": "2026-12-14",
-   "buyers": [
-    "Kotak Mahindra MF"
-   ],
-   "net_cr": 51.8,
-   "times": 0.6,
-   "since": 2.04,
-   "delivery": 53.4,
-   "delivery_before": 51.2,
+   "times": 1.7,
+   "since": -15.07,
+   "delivery": 25.6,
+   "delivery_before": 25.0,
    "strong": false
   },
   {
@@ -248,9 +216,22 @@
    ],
    "net_cr": 27.6,
    "times": 0.6,
-   "since": 0.38,
-   "delivery": 44.5,
-   "delivery_before": 31.2,
+   "since": 1.21,
+   "delivery": 42.9,
+   "delivery_before": 31.5,
+   "strong": false
+  },
+  {
+   "symbol": "POONAWALLA",
+   "date": "2026-12-14",
+   "buyers": [
+    "Kotak Mahindra MF"
+   ],
+   "net_cr": 51.8,
+   "times": 0.5,
+   "since": 4.55,
+   "delivery": 49.5,
+   "delivery_before": 52.9,
    "strong": false
   },
   {
@@ -262,9 +243,9 @@
    ],
    "net_cr": 65.5,
    "times": 0.5,
-   "since": -2.06,
-   "delivery": 50.3,
-   "delivery_before": 53.0,
+   "since": 0.12,
+   "delivery": 50.1,
+   "delivery_before": 53.2,
    "strong": false
   },
   {
@@ -275,9 +256,9 @@
    ],
    "net_cr": 11.4,
    "times": 0.3,
-   "since": -7.15,
-   "delivery": 32.7,
-   "delivery_before": 38.0,
+   "since": -7.74,
+   "delivery": 33.1,
+   "delivery_before": 37.7,
    "strong": false
   },
   {
@@ -288,9 +269,9 @@
    ],
    "net_cr": 236.1,
    "times": 0.2,
-   "since": 1.65,
-   "delivery": 51.9,
-   "delivery_before": 38.2,
+   "since": 1.84,
+   "delivery": 51.3,
+   "delivery_before": 38.7,
    "strong": false
   },
   {
@@ -301,9 +282,9 @@
    ],
    "net_cr": 30.2,
    "times": 0.2,
-   "since": -7.0,
-   "delivery": 43.6,
-   "delivery_before": 15.8,
+   "since": -25.6,
+   "delivery": 100.0,
+   "delivery_before": 15.9,
    "strong": false
   },
   {
@@ -314,9 +295,9 @@
    ],
    "net_cr": 0.1,
    "times": 0.0,
-   "since": 0.0,
-   "delivery": 52.7,
-   "delivery_before": 53.8,
+   "since": 3.23,
+   "delivery": 53.8,
+   "delivery_before": 53.7,
    "strong": false
   }
  ]
