@@ -65,6 +65,10 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 .buyers{max-width:300px}.buyers summary{cursor:pointer}.buyers summary::marker{color:var(--ink2)}.buyers ul{list-style:none;margin-top:6px;color:var(--ink2);font-size:13px}.buyers li{padding:2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips button{min-height:36px;padding:0 13px;border-radius:6px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;cursor:pointer}.chips button:hover{border-color:var(--ink2)}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
+.sector summary{grid-template-columns:230px 1fr 80px 20px}.lane{position:relative;height:18px}.lane i{position:absolute;top:4px;height:10px;border-radius:2px;min-width:2px}.lane u{position:absolute;top:0;width:2px;height:18px;margin-left:-1px;background:var(--ink)}.lane s{position:absolute;top:0;width:1px;height:18px;background:var(--ink2)}
+.stocks{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 28px;padding:0 20px 18px}.stocks li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.stocks .tag{margin:0;order:3}
+.short{display:none}
+
 .item{display:grid;grid-template-columns:130px 1fr auto;gap:4px 20px;padding:15px 20px;border-top:1px solid var(--line)}.item:first-child{border-top:0}
 .item p{max-width:75ch;overflow-wrap:anywhere}.item .txt{color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:22px 24px}.empty b{display:block;margin-bottom:4px}.empty p{color:var(--ink2);max-width:68ch}
@@ -73,11 +77,12 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 .foot{margin-top:14px;font-size:13px}
 .skel{height:280px;background:var(--surf2);opacity:.6}
 
-@media(max-width:860px){
+@media(max-width:960px){
  .bar{height:54px;padding:0 16px;justify-content:space-between;gap:12px}
  nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surf);border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
- nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:5px 0 3px;font-size:12px;min-width:0}nav a[aria-current]{color:var(--acc);border-color:var(--acc) transparent transparent}
- .long{display:none}
+ nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:5px 0 3px;font-size:11px;letter-spacing:-.02em;min-width:0}nav a[aria-current]{color:var(--acc);border-color:var(--acc) transparent transparent}
+ .long{display:none}.short{display:inline}
+ .sector summary{grid-template-columns:1fr auto 20px}.sector .lane{grid-column:1/-1;grid-row:2}.stocks{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:0 20px;padding:0 16px 16px;font-size:13px}
  nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
  .perf{grid-template-columns:1fr;padding:18px 16px}.plot{margin-top:10px}.plot svg{height:210px}
@@ -98,7 +103,8 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 <nav aria-label="Sections">
 <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg>Overview</a>
 <a href="#trades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/></svg>Trades</a>
-<a href="#institutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/></svg>Institutions</a>
+<a href="#institutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/></svg><span class="long">Institutions</span><span class="short">Funds</span></a>
+<a href="#sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9v9H4zM16 4h4v9h-4zM4 16h5v4H4zM12 16h8v4h-8z"/></svg>Sectors</a>
 <a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>News</a>
 <a href="#momentum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M10 20v-9M15 20V8M20 20V4"/></svg>Momentum</a>
 </nav>
@@ -107,7 +113,7 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 <main>
 <div id="msg" class="msg" role="status" hidden></div>
 <section id="v-overview"><div class="panel skel" aria-label="Loading"></div></section>
-<section id="v-trades" hidden></section><section id="v-institutions" hidden></section><section id="v-news" hidden></section><section id="v-momentum" hidden></section>
+<section id="v-trades" hidden></section><section id="v-institutions" hidden></section><section id="v-sectors" hidden></section><section id="v-news" hidden></section><section id="v-momentum" hidden></section>
 </main>
 <script>
 const NS='http://www.w3.org/2000/svg',MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
@@ -126,7 +132,7 @@ const pairs=(cls,list)=>$('dl',cls,...list.map(([a,b,c])=>$('div','',$('dt','',a
 const empty=(title,text)=>{const e=$('div','panel empty',$('b','',title));if(text)e.append($('p','',text));return e}
 const head=(title,note)=>$('div','head',$('h2','',title),note?$('p','sub',note):null)
 const swatch=c=>{const i=$('i');i.style.background=c;return i}
-let D=null,strongOnly=false,newsFor=''
+let D=null,strongOnly=false,newsFor='',span=1
 
 function figures(m){
  const inv=m.open.reduce((s,p)=>s+p.qty*p.last,0),own=inv-m.borrowed
@@ -235,6 +241,21 @@ function institutions(d){
   return[$('div','',$('b','',i.symbol),$('br'),i.strong?$('span','tag on','Strong'):null,own.has(i.symbol)?$('span','tag','In paper test'):null),$('div','',$('b','',i.net_cr.toLocaleString('en-IN')),bar),i.times<.1?'under 0.1×':i.times+'×',i.since==null?'Not known':$('span',tone(i.since),pc(i.since)),i.delivery==null?'Not known':Math.round(i.delivery)+'%'+(i.delivery_before==null?'':` (was ${Math.round(i.delivery_before)}%)`),day(i.date,false),who]}),[0,6],[6]))
  v.append($('p','sub foot','Strong means the buying was at least one normal day\'s trading, and either buyers from different groups took part or delivery rose by 10 points or more. Delivery is the share of trades kept rather than sold the same day, leaving out days with bulk or block deals; "was" is the 20 trading days before.'))}
 
+function sectors(d){
+ const v=id('v-sectors'),x=d.sectors,open=new Set([...v.querySelectorAll('details[open]')].map(e=>e.dataset.k));v.replaceChildren()
+ if(!x){v.append(head('Sector map'),empty('Not checked yet','The next evening update fills this in.'));return}
+ const k=span,nf=x.nifty[k],own=new Set(d.mtf?d.mtf.open.map(p=>p.symbol):[]),list=x.items.filter(i=>i.move[k]!=null).sort((a,b)=>b.move[k]-a.move[k])
+ v.append(head('Sector map',`${day(x.from[k])} to ${day(x.last)}`),$('p','sub','How the typical stock in each sector has moved, strongest first. Information only: this is not a buy signal, and the paper tests don\'t use it.'))
+ v.append(chips([[0,'1 day'],[1,'1 week'],[2,'1 month'],[3,'3 months']],k,n=>{span=n;sectors(D);refocus(v)}))
+ v.append($('p','',`${list.filter(i=>i.move[k]>nf).length} of ${list.length} sectors beat the Nifty 50 ETF, which moved `,$('b',tone(nf),pc(nf)),'.'))
+ const lo=Math.min(0,nf,...list.map(i=>i.move[k])),hi=Math.max(0,nf,...list.map(i=>i.move[k])),at=n=>100*(n-lo)/(hi-lo||1),p=$('div','panel');p.style.marginTop='12px'
+ list.forEach(i=>{const m=i.move[k],lane=$('div','lane'),bar=$('i'),zero=$('s'),mark=$('u'),e=$('details','trade sector'),held=i.stocks.filter(s=>own.has(s[0])).length
+  bar.style.cssText=`left:${at(Math.min(m,0))}%;width:${at(Math.max(m,0))-at(Math.min(m,0))}%;background:var(--${tone(m)})`;zero.style.left=at(0)+'%';mark.style.left=at(nf)+'%';lane.append(bar,zero,mark);lane.setAttribute('aria-hidden','true')
+  e.dataset.k=i.name;e.open=open.has(i.name)
+  e.append($('summary','',$('div','name',$('b','',i.name),$('span','',`${i.beat[k]} of ${i.of[k]} beat the Nifty`+(held?`, ${held} in paper test`:''))),lane,$('span','num '+tone(m),pc(m)),chev()),
+   $('ul','stocks',...i.stocks.filter(s=>s[k+1]!=null).sort((a,b)=>b[k+1]-a[k+1]).map(s=>$('li','',$('span','',s[0]),$('span',tone(s[k+1]),pc(s[k+1])),own.has(s[0])?$('span','tag','In paper test'):null))));p.append(e)})
+ v.append(p,$('p','sub foot','On each line, the bar starts at zero and the upright mark is the Nifty 50 ETF. Each sector\'s figure is its middle stock, so large and small companies count equally; NSE\'s own sector indices give large companies more weight and can differ. Covers about 750 of NSE\'s largest stocks. Open a sector for its stocks.'))}
+
 function news(d){
  const v=id('v-news'),x=d.news;v.replaceChildren()
  if(!x){v.append(head('Company announcements'),empty('Not checked yet','The next evening update fills this in.'));return}
@@ -253,7 +274,7 @@ function momentum(d){
  v.append($('h3','','Current picks'),$('ul','panel picks',...q.picks.map(s=>$('li','',s))))}
 
 function route(){
- const now=['overview','trades','institutions','news','momentum'].find(k=>'#'+k===location.hash)||'overview'
+ const now=['overview','trades','institutions','sectors','news','momentum'].find(k=>'#'+k===location.hash)||'overview'
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+now)
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+now?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  if(now==='overview'&&D&&D.mtf)chart(document.querySelector('.plot'),D.mtf)}
@@ -264,7 +285,7 @@ let old=''
 async function load(){
  try{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0
   const t=await r.text()
-  if(t!==old){D=JSON.parse(t);overview(D);trades(D);institutions(D);news(D);momentum(D);old=t;route()}
+  if(t!==old){D=JSON.parse(t);overview(D);trades(D);institutions(D);sectors(D);news(D);momentum(D);old=t;route()}
   const age=D.mtf?(Date.now()-new Date(D.mtf.as_of+'T18:00:00+05:30'))/864e5:0
   say(age>4.5?`These results are ${Math.floor(age)} days old. An evening update may have been missed.`:'')
  }catch(e){old='';say('Could not load the results. Check your connection. On your computer, the dashboard may need starting again.',true)}}

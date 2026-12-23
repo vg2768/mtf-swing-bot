@@ -17,7 +17,7 @@ import sys
 
 import pandas as pd
 
-from . import backtest, dashboard, data, deals, filters, momentum, papermtf, report, scan as scanmod, strategy, synthetic
+from . import backtest, dashboard, data, deals, filters, momentum, papermtf, report, scan as scanmod, sectors, strategy, synthetic
 from .config import Config
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -161,6 +161,10 @@ def cmd_paper(args, cfg, panel, mask):
                      os.path.join(args.out, "deals.json"))
     except Exception as e:                      # information too
         print(f"  institutional deals not updated: {e}")
+    try:
+        sectors.update(panel, args.data_dir, os.path.join(args.out, "sectors.json"))
+    except Exception as e:                      # information too
+        print(f"  sector map not updated: {e}")
     print("\nMomentum 30 paper test:")
     path = os.path.join(args.out, "paper_momentum_picks.csv")
     log, added, eq = momentum.track(panel, os.path.join(args.data_dir, "bhav"), path, cfg)

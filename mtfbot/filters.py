@@ -51,6 +51,19 @@ class Filters:
         return cap
 
 
+
+def sector_labels(cache_dir, sess=None):
+    """{symbol: NSE industry}, downloaded once and then kept in cache_dir."""
+    path = os.path.join(cache_dir, "sectors.csv")
+    if not os.path.exists(path):
+        import requests
+        r = (sess or requests).get("https://nsearchives.nseindia.com/content/indices/"
+                                   "ind_niftytotalmarket_list.csv", timeout=30, headers=UA)
+        r.raise_for_status()
+        pd.read_csv(io.BytesIO(r.content))[["Symbol", "Industry"]].to_csv(path, index=False)
+    return dict(pd.read_csv(path).values)
+
+
 def load(cfg, cache_dir, last_day, start="2005-01-01"):
     """Download what is missing up to last_day and return Filters, or None if every filter is off."""
     if not (cfg.max_per_sector or cfg.results_blackout_days or cfg.vix_caps):
@@ -60,13 +73,7 @@ def load(cfg, cache_dir, last_day, start="2005-01-01"):
     sess.headers.update(UA)
     sectors = meetings = vix = None
     if cfg.max_per_sector:
-        path = os.path.join(cache_dir, "sectors.csv")
-        if not os.path.exists(path):
-            r = sess.get("https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
-                         timeout=30)
-            r.raise_for_status()
-            pd.read_csv(io.BytesIO(r.content))[["Symbol", "Industry"]].to_csv(path, index=False)
-        sectors = dict(pd.read_csv(path).values)
+        sectors = sector_labels(cache_dir, sess)
     if cfg.results_blackout_days:
         meetings = _meetings(sess, os.path.join(cache_dir, "board_meetings.json"), start, last_day)
     if cfg.vix_caps:
