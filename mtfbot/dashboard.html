@@ -50,7 +50,7 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 .trade{border-top:1px solid var(--line)}.trade:first-child{border-top:0}
 .trade summary{display:grid;grid-template-columns:150px 1fr 90px 110px 20px;gap:20px;align-items:center;padding:14px 20px;cursor:pointer;list-style:none}.trade summary::-webkit-details-marker{display:none}
 .trade summary:hover{background:var(--bg)}.trade:first-child summary{border-radius:8px 8px 0 0}.trade:last-child:not([open]) summary{border-radius:0 0 8px 8px}
-.name b{display:block;font-weight:650}.name span{font-size:13px;color:var(--ink2)}
+.name b{display:block;font-weight:650}.name span{display:block;font-size:13px;color:var(--ink2)}
 .num{text-align:right;font-weight:650}.pl{text-align:right}
 .chev{width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:2;transition:transform .18s cubic-bezier(.2,.8,.2,1)}details[open]>summary .chev{transform:rotate(180deg)}
 .rail{position:relative;height:18px;margin:0 7px}.rail::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--surf2)}
@@ -65,7 +65,9 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
 .buyers{max-width:300px}.buyers summary{cursor:pointer}.buyers summary::marker{color:var(--ink2)}.buyers ul{list-style:none;margin-top:6px;color:var(--ink2);font-size:13px}.buyers li{padding:2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips button{min-height:36px;padding:0 13px;border-radius:6px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;cursor:pointer}.chips button:hover{border-color:var(--ink2)}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
-.sector summary{grid-template-columns:230px 1fr 80px 20px}.lane{position:relative;height:18px}.lane i{position:absolute;top:4px;height:10px;border-radius:2px;min-width:2px}.lane u{position:absolute;top:0;width:2px;height:18px;margin-left:-1px;background:var(--ink)}.lane s{position:absolute;top:0;width:1px;height:18px;background:var(--ink2)}
+.sector summary{grid-template-columns:230px 1fr 80px 20px}.lane{position:relative;height:18px}.lane i{position:absolute;top:4px;height:10px;border-radius:2px;min-width:2px}.lane u{position:absolute;top:0;width:2px;height:18px;margin-left:-1px;background:var(--ink)}
+.scale{display:grid;grid-template-columns:230px 1fr 80px 20px;gap:20px;padding:12px 20px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}.scale div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;grid-column:2}.scale span:last-child{text-align:right}.scale b{color:var(--ink);font-weight:600}
+.trade .plot{margin:0 20px 16px}.when2{color:var(--ink2);font-size:13px}
 .stocks{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 28px;padding:0 20px 18px}.stocks li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.stocks .tag{margin:0;order:3}
 .short{display:none}
 
@@ -82,6 +84,7 @@ main{max-width:1120px;margin:auto;padding:28px 24px 64px}
  nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surf);border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
  nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:5px 0 3px;font-size:11px;letter-spacing:-.02em;min-width:0}nav a[aria-current]{color:var(--acc);border-color:var(--acc) transparent transparent}
  .long{display:none}.short{display:inline}
+ .scale{display:block;padding:12px 16px}.trade .plot{margin:0 16px 14px}
  .sector summary{grid-template-columns:1fr auto 20px}.sector .lane{grid-column:1/-1;grid-row:2}.stocks{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:0 20px;padding:0 16px 16px;font-size:13px}
  nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
@@ -163,6 +166,39 @@ function chart(box,m){
   const x=X(i)*b.width/W,w=tip.offsetWidth;tip.style.left=Math.max(0,x+14+w>box.clientWidth?x-w-14:x+14)+'px'}
  svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');tip.style.display='none'}}
 
+function candles(box,rows,lines,marks){
+ box.replaceChildren()
+ const n=rows.length,W=Math.max(box.clientWidth,260),H=W<500?230:280,L=4,R=112,T=16,B=26,all=[...rows.flatMap(r=>[r[2],r[3]]),...lines.map(l=>l[1])]
+ const lo=Math.min(...all),hi=Math.max(...all),w=(W-L-R)/n,X=i=>L+(i+.5)*w,Y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1),svg=document.createElementNS(NS,'svg')
+ const mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;svg.append(e);return e}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.style.height=H+'px'
+ svg.setAttribute('aria-label',`Daily prices, ${day(rows[0][0])} to ${day(rows[n-1][0])}. `+lines.map(l=>`${l[0]} ${px(l[1])}`).join(', '))
+ lines.forEach(l=>mk('line',{x1:L,x2:W-R,y1:Y(l[1]),y2:Y(l[1]),stroke:l[2],'stroke-width':1.5,'stroke-dasharray':l[3]||''}))
+ // Hollow means the price rose that day and solid means it fell, so colour is not the only sign.
+ const cw=Math.max(2,Math.min(9,w*.64))
+ rows.forEach((r,i)=>{const[,o,h,l,c]=r,up=c>=o,k=`var(--${up?'up':'down'})`,x=X(i),a=Y(Math.max(o,c)),b=Y(Math.min(o,c))
+  mk('path',{d:`M${x} ${Y(h)}V${a}M${x} ${b}V${Y(l)}`,stroke:k});mk('rect',{x:x-cw/2,y:a,width:cw,height:Math.max(b-a,1),fill:up?'var(--surf)':k,stroke:k})})
+ marks.forEach(([d,name,dir])=>{const i=rows.findIndex(r=>r[0]===d);if(i<0)return;const y=dir>0?Math.min(Y(rows[i][3])+5,H-B-9):Math.max(Y(rows[i][2])-5,10),x=X(i)
+  mk('path',{d:`M${x} ${y}l-5 ${dir*8}h10z`,fill:'var(--acc)'}).append(Object.assign(document.createElementNS(NS,'title'),{textContent:`${name} ${day(d)}`}))})
+ // Labels are pushed apart so that prices close to each other stay readable.
+ const tags=lines.map(l=>({t:l[0]+' '+px(l[1]),y:Y(l[1])+4})).sort((a,b)=>a.y-b.y);tags.forEach((g,i)=>{if(i)g.y=Math.max(g.y,tags[i-1].y+15)})
+ for(let i=tags.length-1,m=H-B+4;i>=0;i--){tags[i].y=Math.min(tags[i].y,m);m=tags[i].y-15}
+ tags.forEach(g=>mk('text',{x:W-R+6,y:g.y},g.t))
+ mk('text',{x:L,y:H-6},day(rows[0][0],false));mk('text',{x:W-R,y:H-6,'text-anchor':'end'},day(rows[n-1][0],false))
+ const cur=mk('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'}),tip=$('div','tip');box.append(svg,tip)
+ svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor(((e.clientX-b.left)*W/b.width-L)/w))),r=rows[i]
+  cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible')
+  tip.textContent=`${day(r[0])}\nOpen  ${px(r[1])}\nHigh  ${px(r[2])}\nLow  ${px(r[3])}\nClose  ${px(r[4])}`;tip.style.display='block'
+  const x=X(i)*b.width/W,z=tip.offsetWidth;tip.style.left=Math.max(0,x+14+z>box.clientWidth?x-z-14:x+14)+'px'}
+ svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');tip.style.display='none'}}
+
+const drawTrades=()=>document.querySelectorAll('#v-trades details[open] .plot').forEach(b=>b.draw())
+// The chart is drawn when its trade is opened, because only then is its width known.
+function priceChart(e,rows,from,to,lines,marks){
+ const i=rows?rows.findIndex(r=>r[0]===from):-1;if(i<0)return null
+ const j=to?rows.findIndex(r=>r[0]===to):-1,show=rows.slice(Math.max(0,i-60),j<0?undefined:j+16),box=$('div','plot')
+ box.draw=()=>candles(box,show,lines(show),marks);e.addEventListener('toggle',()=>{if(e.open)box.draw()});return box}
+
 function overview(d){
  const v=id('v-overview'),m=d.mtf;v.replaceChildren()
  if(!m){v.append(empty('No results yet','Run the paper command first.'));return}
@@ -211,12 +247,16 @@ function trades(d){
   ;[...m.open].sort((a,b)=>b.last/b.entry-a.last/a.entry).forEach(p=>{const cost=p.qty*p.entry,val=p.qty*p.last,ret=100*p.pnl/cost,e=$('details','trade')
    e.dataset.k=p.symbol+p.entry_date;e.open=open.has(e.dataset.k)
    e.append($('summary','',$('div','name',$('b','',p.symbol),$('span','','Bought '+day(p.entry_date,false))),rail(p),$('span','num '+tone(ret),pc(ret)),$('span','pl '+tone(p.pnl),srs(p.pnl)),chev()),
+    priceChart(e,(d.charts||{})[p.symbol],p.entry_date,null,()=>[['Target',p.target,'var(--up)','5 4'],...(p.stop===p.entry?[['Entry, stop',p.entry,'var(--down)','5 4']]:[['Entry',p.entry,'var(--ink2)'],['Stop',p.stop,'var(--down)','5 4']])],[[p.entry_date,'Bought',1]])||'',
     pairs('more',[['Profit before exit costs',srs(p.pnl),tone(p.pnl)],['Return on your money',pc(ret/f.share),tone(ret)],['Entry price',px(p.entry)],['Last close',px(p.last)],['Quantity',p.qty.toLocaleString('en-IN')],['Value now',rs(val)],['Your money',rs(val*f.share)],['Borrowed',rs(val*(1-f.share))],['Above the stop',(100*(1-p.stop/p.last)).toFixed(1)+'%'],['To the target',(100*(p.target/p.last-1)).toFixed(1)+'%']]));list.append(e)})
-  v.append(list,$('p','sub foot',`Total profit before exit costs: ${srs(tot)}. On each line, the dot is the last close and the upright mark is your entry price. Open a trade for its details.`))
+  v.append(list,$('p','sub foot',`Total profit before exit costs: ${srs(tot)}. On each line, the dot is the last close and the upright mark is your entry price. Open a trade for its price chart and details. On the chart, a hollow candle is a day the price rose, a solid one is a day it fell, and the arrow is the day of the paper buy. The stop is today\'s; it can move up over time.`))
   if(m.borrowed>0)v.append($('p','sub foot',`The broker lends against the whole account, not each stock, so the borrowed amount is split across stocks by value: ${Math.round(100*(1-f.share))}% of each is borrowed. Return on your money is the profit divided by your share of the cost, so borrowing makes gains and losses bigger.`))
  }else v.append(empty('No open trades','A trade appears here the day after a paper buy.'))
  v.append($('h3','','Closed trades'))
- if(m.closed.length)v.append(grid(['Stock','Return','Profit','Bought','Sold','Entry','Exit','Quantity','Reason'],[...m.closed].reverse().map(t=>{const r=100*t.pnl/(t.qty*t.entry);return[$('b','',t.symbol),$('b',tone(r),pc(r)),$('span',tone(t.pnl),srs(t.pnl)),day(t.entry_date),day(t.exit_date),px(t.entry),px(t.exit),t.qty.toLocaleString('en-IN'),t.reason]})))
+ if(m.closed.length){const list=$('div','panel');[...m.closed].reverse().forEach(t=>{const r=100*t.pnl/(t.qty*t.entry),e=$('details','trade');e.dataset.k=t.symbol+t.entry_date;e.open=open.has(e.dataset.k)
+  e.append($('summary','',$('div','name',$('b','',t.symbol),$('span','','Sold '+day(t.exit_date,false))),$('div','range when2',`Bought at ${px(t.entry)}, sold at ${px(t.exit)}. Reason: ${t.reason}`),$('span','num '+tone(r),pc(r)),$('span','pl '+tone(t.pnl),srs(t.pnl)),chev()),
+   priceChart(e,(d.charts||{})[t.symbol],t.entry_date,t.exit_date,()=>[['Entry',t.entry,'var(--ink2)'],['First stop',t.initial_stop,'var(--down)','5 4'],['Exit',t.exit,'var(--acc)','2 3']],[[t.entry_date,'Bought',1],[t.exit_date,'Sold',-1]])||'',
+   pairs('more',[['Profit after costs',srs(t.pnl),tone(t.pnl)],['Return',pc(r),tone(r)],['Bought',day(t.entry_date)],['Sold',day(t.exit_date)],['Entry price',px(t.entry)],['Exit price',px(t.exit)],['Quantity',t.qty.toLocaleString('en-IN')],['Reason',t.reason]]));list.append(e)});v.append(list)}
  else v.append(empty('None yet','A trade moves here when it reaches its stop, its target or another exit rule.'))}
 
 function grid(heads,rows,left=[0],wide=[]){
@@ -248,13 +288,14 @@ function sectors(d){
  v.append(head('Sector map',`${day(x.from[k])} to ${day(x.last)}`),$('p','sub','How the typical stock in each sector has moved, strongest first. Information only: this is not a buy signal, and the paper tests don\'t use it.'))
  v.append(chips([[0,'1 day'],[1,'1 week'],[2,'1 month'],[3,'3 months']],k,n=>{span=n;sectors(D);refocus(v)}))
  v.append($('p','',`${list.filter(i=>i.move[k]>nf).length} of ${list.length} sectors beat the Nifty 50 ETF, which moved `,$('b',tone(nf),pc(nf)),'.'))
- const lo=Math.min(0,nf,...list.map(i=>i.move[k])),hi=Math.max(0,nf,...list.map(i=>i.move[k])),at=n=>100*(n-lo)/(hi-lo||1),p=$('div','panel');p.style.marginTop='12px'
- list.forEach(i=>{const m=i.move[k],lane=$('div','lane'),bar=$('i'),zero=$('s'),mark=$('u'),e=$('details','trade sector'),held=i.stocks.filter(s=>own.has(s[0])).length
-  bar.style.cssText=`left:${at(Math.min(m,0))}%;width:${at(Math.max(m,0))-at(Math.min(m,0))}%;background:var(--${tone(m)})`;zero.style.left=at(0)+'%';mark.style.left=at(nf)+'%';lane.append(bar,zero,mark);lane.setAttribute('aria-hidden','true')
+ const top=Math.max(...list.map(i=>Math.abs(i.move[k]-nf)))||1,p=$('div','panel');p.style.marginTop='12px'
+ p.append($('div','scale',$('div','',$('span','','← Behind the Nifty'),$('b','','Nifty'),$('span','','Ahead of it →'))))
+ list.forEach(i=>{const m=i.move[k],gap=m-nf,lane=$('div','lane'),bar=$('i'),mark=$('u'),e=$('details','trade sector'),held=i.stocks.filter(s=>own.has(s[0])).length,half=50*Math.abs(gap)/top
+  bar.style.cssText=`left:${gap<0?50-half:50}%;width:${half}%;background:var(--${tone(gap)})`;mark.style.left='50%';lane.append(bar,mark);lane.setAttribute('aria-hidden','true')
   e.dataset.k=i.name;e.open=open.has(i.name)
-  e.append($('summary','',$('div','name',$('b','',i.name),$('span','',`${i.beat[k]} of ${i.of[k]} beat the Nifty`+(held?`, ${held} in paper test`:''))),lane,$('span','num '+tone(m),pc(m)),chev()),
+  e.append($('summary','',$('div','name',$('b','',i.name),$('span','',`${Math.abs(gap).toFixed(2)} points ${gap>=0?'ahead of':'behind'} the Nifty`),$('span','',`${i.beat[k]} of ${i.of[k]} stocks beat it`+(held?`, ${held} in paper test`:''))),lane,$('span','num',pc(m)),chev()),
    $('ul','stocks',...i.stocks.filter(s=>s[k+1]!=null).sort((a,b)=>b[k+1]-a[k+1]).map(s=>$('li','',$('span','',s[0]),$('span',tone(s[k+1]),pc(s[k+1])),own.has(s[0])?$('span','tag','In paper test'):null))));p.append(e)})
- v.append(p,$('p','sub foot','On each line, the bar starts at zero and the upright mark is the Nifty 50 ETF. Each sector\'s figure is its middle stock, so large and small companies count equally; NSE\'s own sector indices give large companies more weight and can differ. Covers about 750 of NSE\'s largest stocks. Open a sector for its stocks.'))}
+ v.append(p,$('p','sub foot','The upright mark is the Nifty 50 ETF. A bar to the right means the sector did better than it, a bar to the left means it did worse, and a longer bar means a bigger gap. The figure on the right is the sector\'s own rise or fall. Each sector\'s figure is its middle stock, so large and small companies count equally; NSE\'s own sector indices give large companies more weight and can differ. Covers about 750 of NSE\'s largest stocks. Open a sector for its stocks.'))}
 
 function news(d){
  const v=id('v-news'),x=d.news;v.replaceChildren()
@@ -277,6 +318,7 @@ function route(){
  const now=['overview','trades','institutions','sectors','news','momentum'].find(k=>'#'+k===location.hash)||'overview'
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+now)
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+now?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ if(now==='trades')drawTrades()
  if(now==='overview'&&D&&D.mtf)chart(document.querySelector('.plot'),D.mtf)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)})
 
@@ -290,5 +332,5 @@ async function load(){
   say(age>4.5?`These results are ${Math.floor(age)} days old. An evening update may have been missed.`:'')
  }catch(e){old='';say('Could not load the results. Check your connection. On your computer, the dashboard may need starting again.',true)}}
 route();load();setInterval(load,60000)
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(D&&D.mtf&&!id('v-overview').hidden)chart(document.querySelector('.plot'),D.mtf)},150)})
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!id('v-trades').hidden)drawTrades();if(D&&D.mtf&&!id('v-overview').hidden)chart(document.querySelector('.plot'),D.mtf)},150)})
 </script></body></html>

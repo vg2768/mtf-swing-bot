@@ -150,6 +150,10 @@ def cmd_paper(args, cfg, panel, mask):
     for p in r["pending"]:
         print(f"  paper buy at next open: {p['symbol']} (close {p['close']})")
     try:
+        papermtf.save_charts(panel, r, os.path.join(args.out, "charts.json"))
+    except Exception as e:                      # information too
+        print(f"  trade charts not updated: {e}")
+    try:
         data.download_announcements([p["symbol"] for p in r["open"]],
                                     os.path.join(args.out, "announcements.json"))
     except Exception as e:                      # only information, so never fail the update

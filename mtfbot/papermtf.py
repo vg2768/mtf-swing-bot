@@ -53,3 +53,21 @@ def update(panel, cfg, out_dir, list_path=None):
     with open(os.path.join(out_dir, "paper_mtf.json"), "w") as f:
         json.dump(res, f, default=float)
     return res
+
+
+def save_charts(panel, res, path, before=60, after=15):
+    """Save daily prices around each trade for the dashboard: {symbol: [[date, open, high, low, close]]}."""
+    index = panel["close"].index
+    spans = {}
+    for t in res["open"] + res["closed"]:
+        first = max(index.get_loc(pd.Timestamp(t["entry_date"])) - before, 0)
+        last = index.get_loc(pd.Timestamp(t["exit_date"])) + after if "exit_date" in t else len(index)
+        a, b = spans.get(t["symbol"], (first, last))
+        spans[t["symbol"]] = (min(a, first), max(b, last))
+    charts = {}
+    for symbol, (a, b) in spans.items():
+        bars = pd.DataFrame({k: panel[k][symbol].iloc[a:b + 1] for k in ("open", "high", "low", "close")})
+        charts[symbol] = [[str(d.date()), *(round(float(x), 2) for x in row)]
+                          for d, row in zip(bars.dropna().index, bars.dropna().values)]
+    with open(path, "w") as f:
+        json.dump(charts, f)
