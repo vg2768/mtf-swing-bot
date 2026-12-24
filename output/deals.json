@@ -1,6 +1,6 @@
 {
- "first": "2026-12-10",
- "last": "2026-12-23",
+ "first": "2026-12-11",
+ "last": "2026-12-24",
  "broker_list": true,
  "items": [
   {
@@ -14,42 +14,10 @@
     "Nippon India MF"
    ],
    "net_cr": 2518.1,
-   "times": 27.4,
-   "since": 1.44,
-   "delivery": 48.2,
-   "delivery_before": 49.4,
-   "strong": true
-  },
-  {
-   "symbol": "MPHASIS",
-   "date": "2026-12-10",
-   "buyers": [
-    "ICICI Prudential MF",
-    "Societe Generale",
-    "Edelweiss MF",
-    "SBI Life Insurance",
-    "Tata MF",
-    "Morgan Stanley Asia Singapore Pte",
-    "Sundaram MF",
-    "HDFC Standard Life Insurance",
-    "Vanguard Group",
-    "Bajaj Life Insurance",
-    "ICICI Prudential Life Insurance",
-    "Citigroup Global Markets Singapore Pte Limited",
-    "Kotak Mahindra MF",
-    "HDFC MF",
-    "Norges Bank On Account Of The Government Pension Fund Global",
-    "Goldman Sachs Bank Europe SE",
-    "Canara HSBC Life Insurance",
-    "Quant MF",
-    "The Prudential Assurance Company Limited",
-    "Invesco MF"
-   ],
-   "net_cr": 4354.6,
-   "times": 26.9,
-   "since": -4.13,
-   "delivery": 56.7,
-   "delivery_before": 45.8,
+   "times": 28.8,
+   "since": 2.3,
+   "delivery": 47.1,
+   "delivery_before": 47.6,
    "strong": true
   },
   {
@@ -81,10 +49,10 @@
     "Nippon India Investment Unit Trust - Nippon India Small And Mid-cap Ef"
    ],
    "net_cr": 1586.0,
-   "times": 18.2,
-   "since": 3.13,
-   "delivery": 44.6,
-   "delivery_before": 53.8,
+   "times": 18.5,
+   "since": 2.95,
+   "delivery": 44.3,
+   "delivery_before": 54.3,
    "strong": true
   },
   {
@@ -98,51 +66,10 @@
     "Factory Mutual Insurance"
    ],
    "net_cr": 300.0,
-   "times": 13.0,
-   "since": 0.0,
-   "delivery": 50.5,
-   "delivery_before": 45.3,
-   "strong": true
-  },
-  {
-   "symbol": "MEESHO",
-   "date": "2026-12-10",
-   "buyers": [
-    "Societe Generale - ODI",
-    "BNP Paribas Financial Markets-odi",
-    "Goldman Sachs Bank Europe SE - ODI",
-    "Goldman Sachs Investments (mauritius) I Limited",
-    "Morgan Stanley Asia (singapore) Pte. - ODI",
-    "William Blair Emerging Markets Growth Collective Investment Fund",
-    "Fidelity Investment Trust : Fidelity Emerging Markets Fund",
-    "Bajaj Life Insurance",
-    "Government Pension Fund Global",
-    "HDFC MF",
-    "Axis MF",
-    "California State Teachers' Retirement System",
-    "William Blair Emerging Markets Growth Fund",
-    "Florida Retirement System - William Blair Investment Management LLC [emerging Markets]",
-    "Kotak Mahindra MF",
-    "Motilal Oswal MF",
-    "Fidelity Rutland Square Trust Ii: Strategic Advisers Fidelity Em Mkt As Managed By Fiam LLC",
-    "New York State Common Retirement Fund",
-    "William Blair Emerging Markets Growth Pooled Fund",
-    "Fidelity Rutland Square Trust Ii: Strategic Advisers Fidelity Em Mkt Fd As Managed By Fiam LLC",
-    "William Blair Emerging Markets Growth Fund LLC",
-    "Fidelity Rutland Square Trust Ii: Strategic Advisers Em Mkt Fd As Managed By Fiam LLC",
-    "Public Employees Pension Plan",
-    "Oregon Public Employees Retirement System Managed Through William Blair And Company LLC",
-    "The Walt Disney Company Retirement Plan Master Trust - William Blair & Company",
-    "Fidelity Emerging Markets Opportunities Fund",
-    "William Blair Sicav - Emerging Markets Growth Fund",
-    "Citi Retirement Savings Plan- William Blair Investment Management LLC",
-    "Citigroup Pension Plan - William Blair Investment Management LLC"
-   ],
-   "net_cr": 1736.9,
-   "times": 2.1,
-   "since": 1.4,
-   "delivery": 50.0,
-   "delivery_before": 53.3,
+   "times": 13.3,
+   "since": -0.21,
+   "delivery": 47.7,
+   "delivery_before": 45.7,
    "strong": true
   },
   {
@@ -163,10 +90,10 @@
     "Goldman Sachs Bank Europe SE"
    ],
    "net_cr": 901.5,
-   "times": 2.0,
-   "since": -1.76,
-   "delivery": 58.6,
-   "delivery_before": 62.9,
+   "times": 2.2,
+   "since": -2.33,
+   "delivery": 58.3,
+   "delivery_before": 62.0,
    "strong": true
   },
   {
@@ -176,10 +103,10 @@
     "ICICI Prudential MF"
    ],
    "net_cr": 60.1,
-   "times": 13.6,
-   "since": -0.33,
-   "delivery": 35.1,
-   "delivery_before": 61.0,
+   "times": 13.9,
+   "since": -0.46,
+   "delivery": 35.0,
+   "delivery_before": 60.9,
    "strong": false
   },
   {
@@ -189,10 +116,10 @@
     "SBI MF"
    ],
    "net_cr": 710.6,
-   "times": 4.0,
-   "since": 0.46,
-   "delivery": 34.6,
-   "delivery_before": 37.2,
+   "times": 3.8,
+   "since": -0.43,
+   "delivery": 36.6,
+   "delivery_before": 35.8,
    "strong": false
   },
   {
@@ -202,10 +129,23 @@
     "PGIM India Equity Growth Opportunities Fund Series II"
    ],
    "net_cr": 15.9,
-   "times": 1.7,
-   "since": -15.07,
-   "delivery": 25.6,
-   "delivery_before": 25.0,
+   "times": 1.8,
+   "since": -13.61,
+   "delivery": 23.5,
+   "delivery_before": 23.6,
+   "strong": false
+  },
+  {
+   "symbol": "BALUFORGE",
+   "date": "2026-12-14",
+   "buyers": [
+    "Morgan Stanley Asia Singapore Pte"
+   ],
+   "net_cr": 62.2,
+   "times": 1.4,
+   "since": -8.71,
+   "delivery": 32.9,
+   "delivery_before": 39.5,
    "strong": false
   },
   {
@@ -216,9 +156,9 @@
    ],
    "net_cr": 27.6,
    "times": 0.6,
-   "since": 1.21,
-   "delivery": 42.9,
-   "delivery_before": 31.5,
+   "since": -0.33,
+   "delivery": 43.2,
+   "delivery_before": 31.4,
    "strong": false
   },
   {
@@ -229,9 +169,9 @@
    ],
    "net_cr": 51.8,
    "times": 0.5,
-   "since": 4.55,
-   "delivery": 49.5,
-   "delivery_before": 52.9,
+   "since": 2.82,
+   "delivery": 48.3,
+   "delivery_before": 53.3,
    "strong": false
   },
   {
@@ -243,22 +183,9 @@
    ],
    "net_cr": 65.5,
    "times": 0.5,
-   "since": 0.12,
-   "delivery": 50.1,
-   "delivery_before": 53.2,
-   "strong": false
-  },
-  {
-   "symbol": "BALUFORGE",
-   "date": "2026-12-14",
-   "buyers": [
-    "Morgan Stanley Asia Singapore Pte"
-   ],
-   "net_cr": 11.4,
-   "times": 0.3,
-   "since": -7.74,
-   "delivery": 33.1,
-   "delivery_before": 37.7,
+   "since": -2.77,
+   "delivery": 50.5,
+   "delivery_before": 53.6,
    "strong": false
   },
   {
@@ -269,9 +196,9 @@
    ],
    "net_cr": 236.1,
    "times": 0.2,
-   "since": 1.84,
-   "delivery": 51.3,
-   "delivery_before": 38.7,
+   "since": 0.65,
+   "delivery": 51.1,
+   "delivery_before": 38.8,
    "strong": false
   },
   {
@@ -282,9 +209,9 @@
    ],
    "net_cr": 30.2,
    "times": 0.2,
-   "since": -25.6,
-   "delivery": 100.0,
-   "delivery_before": 15.9,
+   "since": -33.04,
+   "delivery": 82.9,
+   "delivery_before": 16.1,
    "strong": false
   },
   {
@@ -295,9 +222,22 @@
    ],
    "net_cr": 0.1,
    "times": 0.0,
-   "since": 3.23,
-   "delivery": 53.8,
-   "delivery_before": 53.7,
+   "since": 3.43,
+   "delivery": 55.4,
+   "delivery_before": 53.6,
+   "strong": false
+  },
+  {
+   "symbol": "WESTLIFE",
+   "date": "2026-12-24",
+   "buyers": [
+    "SBI MF"
+   ],
+   "net_cr": 0.0,
+   "times": 0.0,
+   "since": 0.0,
+   "delivery": 53.0,
+   "delivery_before": 43.1,
    "strong": false
   }
  ]

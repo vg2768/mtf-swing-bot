@@ -34,15 +34,15 @@
     "profit": 263.8
    }
   ],
-  "mcap_cr": 93961,
-  "pe": 64.78,
+  "mcap_cr": 92931,
+  "pe": 64.75,
   "group": {
    "name": "NIFTY PHARMA",
-   "pe": 43.38
+   "pe": 43.36
   },
   "high": 3355.2,
   "low": 1842,
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  "THELEELA": {
   "company": "Leela Palaces Hotels & Resorts Limited",
@@ -79,12 +79,12 @@
     "profit": 94.6
    }
   ],
-  "mcap_cr": 25526,
-  "pe": 56.19,
+  "mcap_cr": 24903,
+  "pe": 55.14,
   "group": null,
   "high": 805,
   "low": 385.1,
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  "APLLTD": {
   "company": "Alembic Pharmaceuticals Limited",
@@ -121,15 +121,15 @@
     "profit": 333.9
    }
   ],
-  "mcap_cr": 23566,
-  "pe": 27.32,
+  "mcap_cr": 23116,
+  "pe": 28.06,
   "group": {
    "name": "NIFTY PHARMA",
-   "pe": 25.69
+   "pe": 26.39
   },
-  "high": 1201.9,
+  "high": 1205,
   "low": 635.8,
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  "ANANDRATHI": {
   "company": "Anand Rathi Wealth Limited",
@@ -163,12 +163,12 @@
     "profit": 89.3
    }
   ],
-  "mcap_cr": 41544,
-  "pe": 90.61,
+  "mcap_cr": 41178,
+  "pe": 91.12,
   "group": null,
   "high": 2583.9,
   "low": 1353.85,
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  },
  "AETHER": {
   "company": "Aether Industries Limited",
@@ -205,11 +205,11 @@
     "profit": 68.0
    }
   ],
-  "mcap_cr": 26745,
-  "pe": 105.84,
+  "mcap_cr": 27678,
+  "pe": 107.31,
   "group": null,
-  "high": 2105,
+  "high": 2112.3,
   "low": 829,
-  "checked": "2026-12-23"
+  "checked": "2026-12-24"
  }
 }
